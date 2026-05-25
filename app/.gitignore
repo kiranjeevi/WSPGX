@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.vite/
+*.log
+.DS_Store
+.env.local
+coverage/
+# Firebase
+.firebase/
+firebase-debug.log
+# Never commit a service-account key — it lives in GitHub Secrets
+*service-account*.json
+*serviceaccount*.json

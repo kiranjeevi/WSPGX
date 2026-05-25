@@ -1,0 +1,40 @@
+# =============================================================================
+# Third-party / proprietary material — DO NOT COMMIT
+# =============================================================================
+# CivilDesign's WSPGW software (wspgw.exe, the (c) WSPGW manual, EULA, sample
+# inputs) is proprietary and is NOT part of this open-source project. The
+# CIVILD/ folder has been removed; the open-source LA County WSPG manual now
+# lives at docs/wspg-LA-manual.pdf.
+#
+# Golden .OUT / .EDT / .WSW files are produced by (or for) CivilDesign's
+# wspgw.exe and are oracle/cross-check data only. Regenerate locally; never
+# commit them or the binary that makes them.
+goldens/*.OUT
+goldens/*.EDT
+goldens/*.WSW
+goldens/wspgw.exe
+
+# Optional local reference corpus consumed by the .WSW corpus tests.
+reference-data/
+
+# =============================================================================
+# Build / tooling
+# =============================================================================
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+.DS_Store
+.env.local
+
+# Never commit a Firebase service-account key — it lives in GitHub Secrets.
+*service-account*.json
+*serviceaccount*.json
+
+# Root-level proprietary / scratch artifacts — DO NOT COMMIT
+wspgw.pdf                  # CivilDesign (c) WSPGW manual (proprietary)
+background-wspgw.PNG       # WSPGW program screenshot (proprietary UI)
+Capture.PNG                # scratch screenshot
+.spec-pages/               # scanned manual page images
+Full_Properties_Test.wsw   # sample input — the TS fixture is the committed copy

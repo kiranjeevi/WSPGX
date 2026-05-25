@@ -1,0 +1,18 @@
+T1Full Properties Test
+T2Test created by automated test
+T3Node-Link Architecture
+
+# Network Nodes
+# Type Num Station      Invert    Discharge  WS Elev
+# ---- --- ------------ --------- ---------- ---------
+  SO     1 0+00.00         100.00          -         -
+  JX     2 1+00.00         103.00          -         -
+  JX     3 2+00.00         105.00          -         -
+  SH     4 3+00.00         110.00     1.0000         -
+
+# Network Links (Reaches)
+# Upstream Node    Downstream Node  Geometry   Length   Manning's n  Diameter/Width
+# --------------- ---------------- ---------- -------- ------------ --------------
+  1+00.00         0+00.00          Pipe         100.00       0.0130 3.0000 ft dia
+  2+00.00         1+00.00          Pipe         100.00       0.0130 3.0000 ft dia
+  3+00.00         2+00.00          Pipe         100.00       0.0130 3.0000 ft dia

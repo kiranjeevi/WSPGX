@@ -1,0 +1,180 @@
+[TITLE]
+ Bemnont Aquatic Center
+ Dewatering Discharge Hydraulic Analysis
+ City of Long Beach, CA
+
+[REPORT]
+COMPOSITE_ONLY
+
+[NETWORK]
+**TYPE           NAME
+**-----          -------
+Outlet           "Node15"        
+Reach            "Link14-72in RCP"
+Junction         "Node14"        
+Reach            "Link13-60in RCP"
+Junction         "Node13"        
+Reach            "Link12- 60in RCP"
+Junction         "Node12"        
+Reach            "Link11- 54in RCP"
+Junction         "Node11"        
+Reach            "Link10-54in RCP"
+Junction         "Node10"        
+Reach            "Link9-54in RCP"
+Junction         "Node9"         
+Reach            "Link8-48in"    
+Junction         "Node8"         
+Reach            "Link7-36in"    
+Junction         "Node7"         
+Reach            "Link6-33in"    
+Junction         "Node6"         
+Reach            "Link5-30in"    
+Junction         "Node5"         
+Reach            "Link4-24in"    
+Junction         "Node4"         
+Reach            "Link3-18in"    
+Junction         "Node3"         
+Reach            "Link2-12in"    
+Junction         "Node2"         
+Reach            "Link1-12in"    
+Headwork         "HEADWORKS"     
+
+**BRANCH DEFINITIONS
+
+[OUTLET]
+**NAME              STATION    INVERT     GROUND     CHANNEL     WATER SURFACE
+**                             ELEV       ELEV       ID          ELEV (opt.)
+**------------      ---------  ---------- ---------- ----------  ----------
+"Node15"            319.18     0.09       15         "72in RCP"  0         
+
+[HEADWORK]
+**NAME              INVERT     GROUND     CHANNEL     FLOW       WATER SURFACE
+**                  ELEV       ELEV       ID                     ELEV (opt.)
+**------------      ---------  ---------- ----------  ---------- ----------
+"HEADWORKS"         15.12      16         "12in RCP"  4          16.12      
+
+[WALLENTRANCE]
+**NAME              INVERT     GROUND     CHANNEL     LOSS
+**                  ELEV       ELEV       ID          COEFFICIENT(opt.)
+**------------      ---------  ---------- ----------  --------------
+
+[WALLEXIT]
+**NAME              INVERT     GROUND     CHANNEL     LOSS
+**                  ELEV       ELEV       ID          COEFFICIENT(opt.)
+**------------      ---------  ---------- ----------  --------------
+
+[BRIDGEENTRANCE]
+**NAME              INVERT     GROUND     CHANNEL     REDUCTION 
+**                  ELEV       ELEV       ID          FACTOR(opt.)
+**------------      ---------  ---------- ----------  --------------
+
+[BRIDGEEXIT]
+**NAME              INVERT     GROUND     CHANNEL     REDUCTION 
+**                  ELEV       ELEV       ID          FACTOR(opt.)
+**------------      ---------  ---------- ----------  --------------
+
+[JOIN]
+**NAME              INVERT     GROUND     CHANNEL     LENGTH     MANNINGS n NUMBER OF  CONFLUENCE
+**                  ELEV       ELEV       ID                                BRANCHES   ANGLE
+**------------      ---------  ---------- ----------  ---------- ---------- ---------- ----------
+
+[JUNCTION]
+**Name              INVERT     GROUND     CHANNEL     LENGTH     MANNINGS n NUMBER OF  CONFLUENCE FLOW
+**                  ELEV       ELEV       ID                                LATERALS   ANGLE
+**------------      ---------  ---------- ----------  ---------- ---------- ---------- ---------- ----------
+"Node2"             14.12      16         "12in RCP"  3.2        0.013      1          
+"Node2_Lateral1"    14.12                 "12in RCP"                                   0          0          
+
+"Node3"             14.12      14.6       "12in RCP"  3.6        0.013      1          
+"Node3_Lateral1"    14.12                 "12in RCP"                                   0          0          
+
+"Node4"             9.83       14.6       "24in RCP"  6.5        0.013      1          
+"Node4_Lateral1"    9.83                  "12in RCP"                                   0          0          
+
+"Node5"             8.9        14.2       "30in RCP"  4.6        0.013      1          
+"Node5_Lateral1"    9.45                  "12in RCP"                                   0          0          
+
+"Node6"             7.1        14.2       "33in RCP"  2.27       0.013      1          
+"Node6_Lateral1"    8.5                   "12in RCP"                                   0          0          
+
+"Node7"             6.46       14         "36in RCP"  6          0.013      1          
+"Node7_Lateral1"    6.46                  "12in RCP"                                   0          0          
+
+"Node8"             5.98       14         "36in RCP"  6          0.013      1          
+"Node8_Lateral1"    6.98                  "12in RCP"                                   0          0          
+
+"Node9"             4.68       14         "54in RCP"  2          0.013      1          
+"Node9_Lateral1"    4.68                  "12in RCP"                                   0          0          
+
+"Node10"            3.82       14         "54in RCP"  4          0.013      1          
+"Node10_Lateral1"   3.82                  "12in RCP"                                   0          0          
+
+"Node11"            3.45       14         "54in RCP"  6.4        0.013      1          
+"Node11_Lateral1"   3.45                  "..."                                        0          0          
+
+"Node12"            2.5        15         "60in RCP"  3          0.013      1          
+"Node12_Lateral1"   2.5                   "..."                                        0          0          
+
+"Node13"            2.07       15         "60in RCP"  2.22       0.013      1          
+"Node13_Lateral1"   2.07                  "..."                                        0          0          
+
+"Node14"            1.83       15         "72in RCP"  8.8        0.013      1          
+"Node14_Lateral1"   1.83                  "..."                                        0          0          
+
+
+[TRANSITION]
+**NAME              INVERT     GROUND     CHANNEL     LENGTH     MANNINGS n 
+**                  ELEV       ELEV       ID                                
+**------------      ---------  ---------- ----------  ---------- ---------- 
+
+[REACH]
+**NAME              INVERT     GROUND     CHANNEL     LENGTH     MANNINGS n CURVE      ANGLE      NUMBER
+**                  ELEV       ELEV       ID                                (opt)      POINT(opt) MANHOLES(opt)
+**------------      ---------  ---------- ----------  ---------- ---------- ---------- ---------- ----------
+"Link1-12in"        15.05      16         "12in RCP"  296        0.013      0          0          0          
+"Link2-12in"        14.12      16         "12in RCP"  211        0.013      0          0          0          
+"Link3-18in"        12.95      14.6       "18in RCP"  156        0.013      0          0          0          
+"Link4-24in"        9.45       14.2       "24in RCP"  186        0.013      0          0          0          
+"Link5-30in"        8.9        14.2       "30in RCP"  487        0.013      0          0          0          
+"Link6-33in"        7.84       14.2       "33in RCP"  376        0.013      0          0          0          
+"Link7-36in"        6.46       14         "36in RCP"  211        0.013      0          0          0          
+"Link8-48in"        5.95       14         "48in RCP"  708.83     0.013      0          0          0          
+"Link9-54in RCP"    4.68       14         "54in RCP"  945.7      0.013      0          0          0          
+"Link10-54in RCP"   3.48       14         "54in RCP"  373        0.013      0          0          0          
+"Link11- 54in RCP"  3.45       14         "54in RCP"  445        0.013      0          0          0          
+"Link12- 60in RCP"  2.07       15         "60in RCP"  421        0.013      0          0          0          
+"Link13-60in RCP"   2.07       15         "60in RCP"  244        0.013      0          0          0          
+"Link14-72in RCP"   0.83       15         "72in RCP"  738        0.013      0          0          0          
+
+[DROP]
+**Name              INVERT     GROUND     CHANNEL     LOSS
+**                  ELEV       ELEV       ID          COEFFICIENT
+**------------      ---------  ---------- ----------  ----------
+
+[CHANNEL]
+**REGULAR TYPES 1-4 7-8
+**ID          TYPE HEIGHT     WIDTH      LEFT       RIGHT      NUMBER     AVG PIER   INVERT     NUM OF
+**                                       SLOPE      SLOPE      PIERS      WIDTH      CROSS FALL BARRELS
+**----------  ---- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------
+"72in RCP"    4    6                                                                            1        
+"12in RCP"    4    1                                                                            1        
+"24in RCP"    4    2                                                                            1        
+"30in RCP"    4    2.5                                                                          1        
+"33in RCP"    4    2.75                                                                         1        
+"36in RCP"    4    3                                                                            1        
+"54in RCP"    4    4.5                                                                          1        
+"60in RCP"    4    5                                                                            1        
+"18in RCP"    4    1.5                                                                          1        
+"48in RCP"    4    4                                                                            1        
+
+**IRREGULAR TYPES 5-6
+**ID       TYPE NUMBER     AVG PIER   PIER1      PIER2      PIER3      PIER4      PIER5      PIER6      PIER7      PIER8      PIER9      PIER10 
+**              PIERS      WIDTH      ELEV       ELEV       ELEV       ELEV       ELEV       ELEV       ELEV       ELEV       ELEV       ELEV   
+**------   ---- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ---------- ----------
+
+
+
+[POINT]
+**ID          XCOORD     YCOORD
+**----------- ---------- ----------
+

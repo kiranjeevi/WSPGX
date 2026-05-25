@@ -1,0 +1,4077 @@
+
+===== p-001 =====
+Waren
+SURFACE
+PRESSURE
+GRapient
+
+HYDRAULIC
+ANALYSIS
+COMPUTER
+PROGRAM
+FOS1SP
+
+BSER MANUAL
+
+ 
+
+OS” APRIL 1979
+
+===== p-002 =====
+COMPUTER PROGRAM FOS15P
+
+WSPG
+Water Surface and Pressure Gradient
+Hydraulic Analysis System
+USER MANUAL
+
+April 1979
+
+Los Angeles County Flood Control District
+
+A. E. Bruington, Giief Engincer
+
+2250 Alcazar Street, Los Angeles " P.O. Box 2418 Terminal Annex
+Telephone: (213) 226-4111 Los Angeles, CA 90054
+
+===== p-003 =====
+WSPG
+Water Surface and Pressure Gradient
+Hydraulic Analysis System
+USER MANUAL
+Prepared By: Saman J. Shahin,
+
+Garvin J. Pederson
+Design Systems & Standards Group
+Design Division :
+and
+
+Richard A. Schaeffer
+Business and Fiscal Division
+
+April 1979
+
+===== p-004 =====
+FORWARD
+
+This program was written for use by the Los Angeles County Flood Control
+District or by its Contractors on District projects.
+
+The use of this program by cthers is made and accepted with the understanding
+the Los Angeles County Flood Control District makes no warranties, express or
+implied, concerning its accuracy, completeness, reliability, usability or
+suitability and the District shall be under no liability for any use made
+
+thereof.
+
+This program is the property of the District. Therefore, a recipient further
+agrees not to assert any proprietary rights to this program or modification
+of or to represent it to anyone as other than a District program.
+
+ACKNOWLEDGMENTS
+
+Special thanks to Design Division Stenographers Deborah Mount and Rita Lopez
+for their patience and skill in typing this report. Thanks also to
+Eddie Nishiyama and Roy Fujimoto for preparing the drawings.
+
+===== p-005 =====
+SECTION
+
+4.
+
+3.
+
+Introduction
+Purpose of Program
+General Program Description
+3.2 Basic Theory
+3.3 Computational Procedure
+
+3.3.1
+3.3.2
+3.3.3
+3.3.4
+3.3.5
+3.3.6
+
+3.3.7
+
+TABLE OF CONTENTS
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Input Preparation
+
+ 
+
+Flow Rates
+
+ 
+
+Multiple Profiles
+
+ 
+
+Manning's "n"
+
+ 
+
+Water Surface Controls
+
+Critical and Normal Depths
+
+ 
+
+Water Surface Stages
+
+Data Processing System Description
+
+Element Description
+
+Boundary Lines
+
+5.1.1
+5.1.2
+5.1.3
+5.1.4
+5.1.5
+5.1.6
+5.1.7
+5.1.8
+
+5.1.9
+
+5.1.10 Wall Exit (WX)
+
+ 
+
+ 
+
+ 
+
+System Outlet (SO)
+
+ 
+
+System Headworks (SH)
+
+ 
+
+Reach (R)
+
+ 
+
+Junction Structure (JX)
+
+Transition Structure (TS)
+
+ 
+
+ 
+
+Bridge Entrance (BE)
+
+ 
+
+Bridge Exit (BX)
+
+ 
+
+Wall Entrance (WE)
+
+ 
+
+Page
+
+===== p-006 =====
+Table of Contents
+Continued.
+
+SECTION
+6. Channel and Conduit Section Description
+
+6.1.1 Regular Channel Sections
+
+ 
+
+ 
+
+6.1.2 Irregular Sections
+
+6.1.3 Definitions and Restrictions for
+
+ 
+
+Irregular Sections
+
+ 
+
+7. ‘Input Data Description
+
+ 
+
+7.1.1 Title Cards (T)
+
+ 
+
+7.1.2 Element Cards
+
+ 
+
+System Outlet (SO)
+Reach (R), Channel Type 1, 2, or 5
+Reach (R), Channel Type 3, 4, or 6
+
+Transition Structure (TS)
+
+ 
+
+ 
+
+Junction Structure (JX)
+
+ 
+
+Bridge Entrance (BE)
+
+ 
+
+Bridge Exit (BX)
+
+ 
+
+Wall Entrance (WE)
+
+ 
+
+Wall Exit (WX)
+
+ 
+
+System Headworks (SH)
+7.1.3 Channel Definition Cards
+
+ 
+
+ 
+
+(CD) Cards, Regular
+
+ 
+
+(CD) Cards, Irregular
+7.1.4 PTS Card, x and y Coordinates
+
+ 
+
+ 
+
+(PTS) Card
+
+PAGE
+
+14
+14
+14
+
+15
+18
+19
+21
+22
+
+23°
+
+24
+25
+26
+27
+
+28
+
+30
+31
+32
+33
+34
+35
+36
+
+===== p-007 =====
+Table of Contents
+Continued.
+
+SECTION
+
+8.
+
+9. Error Messages |
+
+|
+10. System Recovery Procedure
+
+il.
+12.
+
+7.1.5 Q Cards
+
+7.1.6
+
+7.2 Sample Input
+Output Data Description
+
+8.1.1
+8.1.2
+8.1.3
+
+9.1.1
+9.1.2
+
+9.1.3
+
+9.1.4
+
+9.1.5
+9.1.6
+9.1.7
+9.1.8
+
+Limitations
+
+Appendix
+
+ 
+
+ 
+
+Control} Cards
+
+ 
+
+ 
+
+ 
+
+Normal Output
+
+ 
+
+Optional Output
+
+ 
+
+Sample loutput
+|
+
+ 
+
+Error Messages in Editing the Element Cards
+Warnind Messages in Editing the Element Cards
+
+Error Messages in Sequence Checking thru
+
+ 
+
+Channel Definition Data
+
+Error Messages in Sequence Checking
+
+Cross Section Points Cards
+
+Error Messages in Channel Definition Processing
+Error ee in Cross Section Point Processing
+
+Computation Error and Warning Messages
+|
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Debug Message
+
+ 
+
+ 
+
+ 
+
+PAGE
+
+38
+
+40
+
+50
+50
+50
+51
+70
+71
+
+87
+88
+89
+90
+
+===== p-008 =====
+1.1
+
+2.1
+
+zel
+
+Introduction
+
+This program is a hydraulic analysis system developed by the
+Design Systems and Standards Group of the Design Division and
+the Data Processing Section of the Business and Fiscal Division
+of the Los Angeles County Flood Control District.
+
+Purpose
+
+The program computes and plots uniform and nonuniform steady flow
+water surface profiles and pressure gradients in open channels
+or closed conduits with irregular or regular sections. The flow
+in a system may alternate between super critical, subcritical
+
+or pressure flow in any sequence. The program will also analyze
+natural river channels although the principle use of the program
+is intended for determining profiles in improved flood control
+systems.
+
+General Program: Description
+
+3.2 Basic Theory
+
+The computational procedure is based on solving Bernoulli's
+equation for the total energy at each section and Manning's
+formila for friction loss between the sections in a reach. The
+Open channel flow procedure utilizes the standard step method.
+Confluences$ and bridge piers are analyzed using pressure and
+momemtum theory.
+
+The program uses basic mathematical and hydraulic principles to
+calculate all such data as cross sectional area, wetted perimeter,
+normal depth, critical depth, pressure, and momentum.
+
+3.3 tati Procedure
+
+3.3.1 Input Preparation
+
+The channel or conduit system is initially subdivided
+into the following elements: system outlet, reach,
+transition, confluence (junction), bridge exit, bridge
+entrance, wall entrance (sudden contraction), wall exit
+(sudden expansion), and system headworks. Each element
+is internally assigned a number. ‘The input data must
+consist of a minimm of three elements (system outlet,
+system headwork and any other element) and is limited to
+a maxiimm of 200 elements. A greater number of elements
+will require a breakup into two or more systems.
+
+===== p-009 =====
+3.3.2 Flow Rates
+
+The starting flow rate (Q) at the upstream terminus of
+a system is specified on a "Q" card. The flow rate
+
+(Q) is increased at the desired locations by specifying
+lateral inflow rates on the "JX" cards. ‘The flow rate
+can be reduced by using a negative lateral Q, this
+reduction is intended to account for channel storage.
+If it is used in cases where the channel or conduit
+branches it should be understood no loss is computed.
+
+3.3.3 Multiple Profiles
+
+To obtain additional watersurface or pressure gradient
+profiles for different flow rates in the system, additional
+Q cards may be supplied. The only limitation on the
+number of profiles that may be run at one time is the
+limit on the program execution time which is set by the
+computer center.
+
+3.3.4 Manning's "n"
+The program uses the Manning formula for the friction
+loss in all types of conduits or natural channels. The
+program can only take one "n” value per element, however,
+the "n" value can change at subsequent elements. If a
+section has a lining composed of different roughness
+coefficients a composite "n" based on anticipated depth
+of flow should be hand computed. If an "n" value is not
+specified with the input data, the program ises a value
+of .014.
+
+3.3.5 Water Surface Controls
+
+Water surface controls at the downstream terminus
+(System Outlet S.O.) or the upstream terminus (System
+Headworks S.H.) are optional input values. If water-
+surface controls are not given the program will use
+critical depth controls.
+
+343.6 Critical and Normal Depths
+
+Critical depth is computed for everv section for the
+given Q utilizing the “Specific Energy Equation".
+
+Normal depth is computed in every reach element on a
+positive slope for the specified Q.
+
+===== p-010 =====
+
+===== p-011 =====
+4.1 Data Processing System Description
+
+All programs are written in FORTAN IV, compiled using the
+
+IBM FORTRAN H compiler executing on an IBM 370/158 using OS/VS2 MVS.
+The system requires the use of an input media (such as a card reader),
+temporary disk storage, and a printer. It is designed to run in
+batch mode.
+
+Required input to the system consists of:
+1. Title information.
+2. Channel element definitions.
+3. Cross section definition.
+4. Cross section points definition.
+
+5. Q card, of which the first is required and the subsequent
+Q cards are optional for change of flow rate in the system.
+
+The entire input is thoroughly scanned for required information and
+range values of optional information before processing begins. If
+any errors are detected, processing will stop. Warnings may be
+issued, but they will not prevent processing.
+
+Processing consists of three phases: Analysis of the system in the
+downstream direction (phase I), analysis of the system in the upstream
+direction (Phase II), and analysis of the downstream Profile (from
+Phase I) and the upstream profile (from Phase II) to obtain a composite
+profile (Phase III). The processing was designed to continue
+calculating unless gross errors are encountered. Warning messages
+
+may be issued concerning tolerance levels not being reached on an
+iterative approximation. These may or may not effect the overall
+solution to the problem; however, processing continues. If gross
+errors are encountered, an error message will be issued and
+
+processing will stop.
+
+Output of the system consists of three reports:
+1. A listing of input with edit scanning messages.
+
+2. Aw.s. profile listing of the composite profile obtained
+in Phase III of processing.
+
+3. A profile plot of watersurface and channel geometry.
+
+===== p-012 =====
+
+===== p-013 =====
+
+===== p-014 =====
+5.1.9 Wall Entrance (WE) (Refer to Figure 5-9)
+
+This element is used when there is a sudden change in the
+conduit section such as a headwall or an abrupt contraction.
+Tiis element is considered to have a zero length.
+
+The user should supply the loss coefficient Ke expressed
+in terms of the velocity head. If left blank on the input
+card the program uses a value of .5 for kc. (See Hydraulic
+Handbooks for typical values).
+
+Element X-1 may be a SO, R, JX, or TS.
+
+Element X+l may be a SH, R, JX, or TS.
+
+The section for element X+1 cannot have piers, however,
+it can be an open channel or closed conduit. ‘The section
+for element X-1 can also be an open channel or closed
+conduit and it can be with or without piers.
+
+5.1.10 Wall Exit (WX) (Refer to Figure 5.10)
+
+This element is used when there is a sudden expansion from
+a smaller! to a larger channel or conduit section. This
+element is considered to have a zero length.
+
+Element X+1 may be a SO, R, JX or TS.
+
+Element X+1 may be a SH, R, JX or TS.
+
+The section for element X+1 May be an open channel or
+closed conduit with or without piers. ‘The section for
+element X+1 may be an open channel or closed conduit
+however it cannot have piers.
+
+===== p-015 =====
+ELEMENT BOUNDARY LINES
+
+aT of wel/
+
+1 OF Soff
+SS
+\
+}
+
+ 
+
+ 
+
+ 
+
+_— ' L -—7
+WS. L-
+7 ee |
+y se) b LOH
+lL. bf lau OP Sonn
+rr 1 NSS |
+wie KS
+“ ! ty !
+iD Rie----£ a =e
+x xO xe
+ATION
+FIG. 5-1
+
+===== p-016 =====
+SYSTEM OUTLET
+
+ 
+
+| a oe 1
+MGL/ WSs [ |
+— ‘ |
+ps |
+& 5
+aed
+oS I
+8S, |
+—------ a tt
+ELEVATION
+FIG. 5-2
+
+SYSTEM HEADWORKS
+
+ 
+
+ 
+
+a
+{ee
+! ao
+LenS
+ig
+rn: ~--------
+ELEVATION
+FIG. 5-3
+
+===== p-017 =====
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Flo
+glav. slope Se |
+gts SS
+' , Si a “an 19 1
+| or "8 xey |
+Lead ee TLL
+ELEVATION.
+
+PLAN _A
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+PLAN B
+
+(EXAMPLE OF A STRAIGHT REACH
+WITH Z2PT. AT O/S END)
+
+FIG. 5-4
+10
+
+===== p-018 =====
+ 
+
+ 
+
+ 
+
+x i X#/
+a
+ELEVATION
+aA
+seer @) Vor
+Loteral TwoX/'
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Sect, ©. Th
+
+Lateral ore a8
+
+PLAN
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+\,
+No?
+Ve” Ww flow
+\e- 7 Int 1
+7 — ~ I
+! nN: I. '
+ge ta !
+we KILDA at
+ELEVATION
+ee
+PLAN
+
+ll
+
+JUNCTION
+FIG. 5-5
+
+TRANSITION
+FIG. 5-6
+
+===== p-019 =====
+ 
+
+@
+0
+
+ 
+
+BRIDGE ENTRANCE
+
+ 
+
+ELEVATION
+
+ 
+
+FIG. 5-7
+BRIDGE EXIT
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ELEVATION
+
+ 
+
+FIG. 5-8
+
+12
+
+===== p-020 =====
+WALL ENTRANCE / SUDDEN CONTRACTION
+
+@ ©
+
+Po bese wal!
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+peor eee = mae See
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+FIG. 5-9
+
+WALL EXIT / SUDDEN EXPANSION
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+o----e oe 5 oe ae -
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+FIG. 5-10
+13
+
+===== p-021 =====
+6.1 Channel and Conduit Section Description
+
+Channels and conduits sections are classified as regular or
+irregular sections. The regular sections (Channel Types #1 - #4)
+are trapezoidal, rectangular channels, box conduits or pipes.
+The irregular sections (channel Types #5 and #6) can be natural
+
+river sections or irregular shaped improved sections with or
+without a cover. Piers or center walls can be included in any
+
+section except a pipe section.
+6.1.1 Regular Channel Type Sections
+The program utilizes the following regular sections:
+
+Chan. Type #1: Trapezoidal open top with or without
+piers. See Figure 6-1.
+
+Chan. Type # 2: Rectangular open top with or without
+piers. See Figure 6-2.
+
+Chan. Type # 3: Box, covered trapezoidal or covered
+rectangular with or without piers.
+See Figure 6-3.
+
+Chan. Type # 4: Circular "pipe" one cell only.
+See Figure 6-4.
+
+Note in mltiple cell sections the cells may have variable width
+but must be of equal height and on the same invert elevation.
+The top elevation of all piers in both regular or irregular
+channels are assumed equal.
+
+6.1.2 Irregular Sections
+The program utilizes the following irregular cross sections:
+
+Chan. Type # 5: Irregular open top with or without piers.
+See Figure 6-5.
+
+Chan. Type # 6: Irregular covered top with or without
+piers. See figure 6-6.
+
+14
+
+===== p-022 =====
+6.1.3 Definitions & Restrictions for Irreqular Sections
+An irregular cross section (facing upstream) is defined by x and y
+coordinates of points i (x, y) given in a counter clockwise direction,
+from point i=l to point i=n (minimum 3 points and maximum 99 points).
+Point i = 1 (x, y) is where
+
+x (1) = x min and if x (2) is also x minimm then
+
+y (1) is greater than y (2)
+LIMITATIONS
+Location of x and y axis:
+
+The center of the reference axis (x=0,y=0) must not fall on the
+perimeter of the cross section.
+
+Flow Line:
+A section can have only one low flow channel.
+
+Section Shape:
+A section is allowed one minimum and maximum in the x and y
+directions. For example between points from x minimm to
+x maximum the consecutive values of x must be equal or greater.
+From x maximum to x minimum the consecutive values of x must be
+equal or smaller. The same holds in the y direction.
+
+Piers:
+
+The reference (x, y) axis for piers must be the same as used for
+the cross section. The "y" values are given from left to right.
+
+15
+
+===== p-023 =====
+REGULAR CHANNELS
+
+FIG. 6-1
+
+Tropezoidal section with
+or without piers.
+
+FIG. 6-2
+
+Rectangular section with
+or without piers.
+
+FIG, 6-3
+Box culvert, covered trap
+
+or rectangular section
+with or without piers.
+
+FIG. 6-4
+
+Circular section (pipe) one
+cell only.
+
+9-28-81
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+(304em)y_
+yt
+; 1
+= 1
+ei) TYRE
+i 1 2
+> tt ye oe
+1 y \ T
+Soe she elisa
+—ome ee eee ee —
+CHAN
+TYPE
+3
+CHAN
+TYPE
+4
+
+ 
+
+===== p-024 =====
+IRREGULAR CHANNELS
+
+ 
+
+   
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+4,
+~S ‘O-, '‘
+-2 Ere
++07 ae bee Fe ge me me ~|
+bee E oy i XOWA SHG |
+~----b ae penne 4 te vec e- 4
+a bo a Le
+| 1 fo
+{ ! %
+' 0 ! Tif! > ° {
+‘a | cV a} rr] (
+Land t aE ?) i
+bE | ed ay cf
+! ! Pi feiidia 7}
+' ow! Mops ins |
+| a! a: il, 14; ~ i
+| ! o! o; * i
+eo | St a~|
+on Ix x! —T (2uddA }
+lat ' \ ai
+1; a + s] ! ' a
+bebe 4 ! !
+TA (iudja ' §
+too >, m 1 ! a
+| Py !
+opt BS
+Ve - I ' sel :
+x x | 3
+77 TTT SSS STII TTT +-Q9 Aout aoe
+A t
+°
+
+ 
+
+FIG, 6-5
+Irregular open top section
+FIG. 6-6
+
+with or without piers.
+
+Cc
+Oo
+5
+ov.
+noo
+2s
+oc
+55
+o
+
+> Oo
+orc
+ox
+=
+
+5?
+93:60
+o
+
+v=
+&
+
+===== p-025 =====
+7.1 Input Data Description
+
+This section contains the detailed description of each variable
+on each input card. With the exception of the three title cards
+all fields are fixed as indicated on the exhibits. If data is
+entered into a field the decimal points must be punched in the
+card column as shown.
+
+Input data is placed by the user on Input Forms 1-4. All dimensions
+are in feet unless otherwise specified on the forms. Form 1 lists
+the title information and starting with the system outlet (SO) all
+elements are listed in chronological order upstream to the system
+headworks (SH). Form 2 is used to identify and list all data for
+regular cross sections, also to input data on piers for irregular
+cross sections. Form 3 is used to identify and list all irregular
+cross section data. Form 4 is used to list the starting Q at the
+system headworks. Form 4 is also used to list new starting Q's
+and optional Q factors when multiple water surface profile
+computation is desired.
+
+18
+
+===== p-026 =====
+7.1.1 TYTLE CARDS
+
+19
+
+===== p-027 =====
+LOS ANGELES COUNTY FLOOD CONTROL DISTRICT Page Ol___Date_
+HYDRAULIC ANALYSIS COMPUTER PROGRAM Nome
+
+FQOSIS (FORM NO. 1) Project.
+7 fo ]9121 je[3]4]5 Jel? ‘as tf2]3/4[s [efx [ole] X]e [2]3[4]3]e]7
+
+ 
+
+ 
+
+     
+  
+
+AY
+WY
+' 56}? fz
+
+Title Cards T1, T2, and 'T3
+
+ 
+
+Title cards are entered once per project
+Title cards are used for onlput title
+
+Virsl title card Tl is required to start processing
+
+Card Col. Variable Description
+1&2 TI Card identification characters
+nN
+o
+4 - 80 None Number and alphabetical characters for oulput title
+
+Second tithe card T2 is an optional card
+
+ 
+
+Card Col, Variable Description
+1&2 T2 Card identification characters
+4 - 80 None Number and alphabetical characlers for output title
+
+Third title card T3 is an optional card
+
+Card Col. Variable Description
+1&2 V3 Card identification characters
+4 - 80 None Number and alphabetical characters for output title
+
+Legend
+
+XX Required
+YY Optional
+
+===== p-028 =====
+7.1.2 ELEMENT CARDS
+
+21
+
+===== p-029 =====
+
+===== p-030 =====
+
+===== p-031 =====
+
+===== p-032 =====
+
+===== p-033 =====
+LW ANGELES COUNTY FLOOU CONTROL DISTRICT Page OL Date
+
+HYDRAULIC ANALYSIS COMPUTER PROGRAM Nome oe
+FOSIS (FONM NO. 1) Project Ce
+
+OBE 1Jo|9]8/i]2]3]4]3]e[7 [els t]e]3]4/3[6[rJofof)
+
+® ELEV. arf RaAotws oF t
+
+SQ AND On OY cunve —_|4* OF Cunvel Xs Point
+
+INV 3 INV 4 ]f, 4° cone. [4 Xe con.
+
+1 J2|3}4{5 6] z[o [9 [8s [2{3]fs |el7lelalet lelslalsiely
+
+ 
+
+    
+   
+
+  
+
+    
+
+   
+
+     
+   
+   
+  
+
+       
+  
+ 
+
+     
+
+  
+
+      
+
+    
+        
+        
+
+sjefs]a]s ifafate
+
+ELEM
+TYPE
+
+ie 7/0/9
+
+1 /2[3]4]s [efr]e]a]3fi]z{s]a|sielvie
+
+:NOSS SECT. WENT. NO pu
+ROM 2
+at
+
+tle[sfa|s|e]7
+
+     
+
+ 
+
+    
+  
+  
+
+   
+    
+
+    
+
+  
+    
+
+     
+
+STA | a
+t,/Me
+
+oj2]3jais
+
+INV |
+
+          
+    
+
+    
+    
+
+      
+
+       
+     
+
+    
+
+Q Q
+
+12]3)4|S)6]7
+
+     
+  
+
+      
+
+    
+
+    
+
+70/9
+
+  
+
+ 
+
+4M,
+wo
+tlalsla alrlels
+
+WV AYE
+
+4]5/6/7/e
+
+   
+
+9)
+
+                
+
+ 
+
+ 
+
+ 
+      
+
+         
+    
+  
+ 
+
+ 
+
+ge
+J e
+2 ]3/ 4/516] 7lapsiztilalsie Tlajsiaiviets
+
+Junction Structure "IX": Element where side flow enters the main channel from one or
+two laterals. Length may be equal or greater than zero,
+
+   
+
+ 
+
+ 
+
+ 
+
+ 
+
+         
+  
+  
+
+ 
+
+ 
+
+ 
+
+x
+
+   
+
+  
+ 
+
+   
+
+ 
+
+ 
+
+  
+   
+
+ 
+
+ 
+
+ 
+
+.
+
+Hyepsalsici7ie
+
+ 
+
+  
+  
+
+      
+
+     
+
+      
+
+      
+
+   
+
+  
+
+   
+  
+
+ 
+ 
+ 
+
+  
+
+   
+
+ 
+  
+  
+
+  
+
+4 tj2]3/4[s Isi7]/6 H2]3/4islel7 St6iT Ie
+
+ 
+
+       
+
+ 
+
+Card Col, Variable Description
+
+1&2 IX Req'd card identification characters.
+
+4-12 STA ft Station at the U/S end,
+
+ip 13 - 19 INV 1 Invert elevation at the U/S end,
+
+20 - 22 Cross Sect, A number assigned on Form No, 2 to identify the specific
+Ident. No. section used at the U/S end,
+
+23 - 25 Cross Sect. Ident. A number assigned on Worm No. 2 to identify the specific
+No. Lat. One section used for Lateral One.
+
+26 - 28 Cross Sect. Ident. A number assigned on Form No. 2 to identify the specific
+No. Lat. ‘Two section used for Lateral Two,
+
+29 ~ 32 Manning's n It left blank program uses .OL-1,
+
+33 - 40 Q3 Vlow vate in Lateral One.
+
+41 - 48 Qa l'low rate in Lateral Two.
+
+49 - 55 INV 3 Invert elevation for Lateral One.
+
+56 - 62 INV 4 Invert elevation for Lateral Two,
+
+63 - 6B O3 Confluence angle of Lateral One with main line (O,1 to 90 dep.)
+
+69 - 74 O-4 Confluence angle of Lateral ‘Two with main line (0,1 to 90 deg.)
+
+Legend
+
+XXXX.XN Req'd data
+YVYY.YY Optional data
+
+Xf
+
+===== p-034 =====
+ba AWWULEL LO LUUNE EE LOUD LUNTHROL DISTRICT Page. OL_. Date”
+HYDRAULIC ANALYSIS COMPUTER PROGRAM Nome
+FO5I5 (FORM NO, 1)
+
+Je [3] 4fs[e]r]e]s [Af Je] 3]-4[5|5]7 0 [9(2tr|2|[3[4]s Jefr|a]a]3fif2]a]a[sjel7 ¥f2]3}4 [9/8 ]7 [o}9/8]t [2]3]4]5[6]7 Je] 8[1 2] 3[4]5 [6] lela] zi lelslals 7]el34|
+
+: “ROSS SECT ENT HO @ etev. aT] naows oF
+ELEM STA | INV. | feRoH Fone no, 2 SQano ona —cunve [4° OF CURVE} Xe Pony
+TYPE
+
+a Al Lal b xe cow ld xe can,
+
+May to / Ke Q Q INV 3 INV 4 [x2 conr.1), X° cone.
+t]2]3]4]3 [el tf2]3{4]5|6[7[a[a {21s }2]3]4|s felziefalqi [e|3] 4 BBO OC UOOHOGROS CHOBHAESDAOUOoMMER EE
+
+ 
+
+aN hyd. AHN CCT : Le ATTY.
+4 7 O2]3/4l3siel7 1/21 3/4/5 Icitla U2i3/4isiely 1 f2]3,4/s lel? O/2]3/4]Sfelrielaisit{2isjaislerrials| 2 ala
+
+Bridge Entrance 'BE': Mlement of zero lengt :
+
+STA 1 =STA 2
+
+INV 1 = INV 2
+
+SECT L may be channel type 1, 2, 3, 5 and 6 and must not have piers
+
+SECT 2 may be channel type 1, 2, 3, 5 and 6 and inust have a minimum of one pier below
+
+the W.S. (No. of piers, t to 10)
+
+(Sect 1 and Sect 2 must be identical except for the piers or cover)
+
+   
+
+Card Col, Variable Description
+i)
+a 1& 2 Br Req'd card identification characters.
+4 - 12 STA 1 Station at the U/S end. If Sta L is left blank it will be set
+
+equal to the sta, at the U/S end of the previous clement.
+
+13 - 19 INV I Invert Hlevation at the U/S end. If INV 1 is left blank
+it will be set equal to the invert elevation at the U/S
+end of the previous element.
+
+20 ~ 22 Cross Sect. A number assigned on orm No, 2 to identify the specific
+Ident, No. section used at the U/S end.
+29 ~ 32 fp A reduction factor for area of pier (if teft blank program
+
+uses 1.0),
+Legend
+
+AXX.XX Req'd data
+YYY.YY Optional data
+
+19
+
+===== p-035 =====
+LOS ANGELES COUNTY FLOOD CONTROL DISTRICT Pogo OL Date
+
+HYDRAULIC ANALYSIS COMPUTER PROGRAM Nome
+FOSIS (FORM NO. 1) Project 2
+a
+
+   
+
+ 
+
+ajeps|¢ tJ2[3]«]5]6|7]o[9]210 |2]3]4]5 v Heysfalsiely 1 /2]5/4 (5/617 af9/2/8j2/3]4 T "2[3/4isjel7 [ele
+
+. SECT DENT NO @ ELEV. aT] nadius oF
+€ STA | INV | Fede Fou wo. 8Q AND ons curve |-4° oF curve] X* pont
+Tye
+
+4, /Me INV 3 INV 4 4° cone. 1} X° cone,
+eai¢ ? Setialoisul2ls tats, salt T 412]3) 4/5 |6|7 [ajo Hf2y3ieis
+
+'J2]3]4/sielrie
+
+( :
+AL
+
+3 i
+
+i] 4 ye tT ‘ 4|S jei7Tle 1J2]3}4isiel7
+
+Bridge exit X's Element of zero length
+
+STA 1 = STA 2
+
+INV 1 = INV 2
+
+SECT 1 may be channel type No. 1, 2, 3, Sov 6 nad must have a minimum of one pier
+
+below the W.S. (No. piers, t to 10).
+
+SECT 2 may be channcl type No. 1, 2, 3, 5 or 6 and must not have piers.
+
+(Sect 1 and Sect 2 must be identical except for the piers or covers)
+
+ 
+
+Card Col, Variable Description
+iy ,
+“° 1&2 BX Req'd card identification characters,
+(4-12 STA 1 Station at the U/S end. If STA 1 is left blank it will be set
+equal to the station at the U/S end of the previous element,
+13-19 INV I Invert clevation at the U/S end. If INV 4 is left blank it will
+be set equal lo the invert at the U/S end of the previous
+element,
+20 - 22 Cross Sect. A munber assigned on Form No. 2 to identify the specific
+Ident. No. section used at the U/S end.
+
+Legend
+XXXX, Req'd Data
+YYYY Optional data
+
+Xq
+
+===== p-036 =====
+62
+
+LOS ANGELES COUNTY FLOOD CONTROL DISTRICT Poge____Ol____Date__
+
+112j314)5
+
+WALL ENTRANCE
+
+T
+
+HYDRAULIC
+
+ijais 7
+
+ree] STAT of INV |
+
+4)5/6]7/8
+
+WY.
+
+ANALYSIS COMPUTER PROGRAM Nome
+FOSI5 (FORM NO. 1) Projec}__ we
+
+tle[s]s[s Jej7 Al f2|3[4[s]e[7|o]9 afi NOBGUEOHOAA 7 {a (9|%}1{2]3[4]s]6[7 [ela] z{« l2]s]4]o|6]7
+
+SECK WENT NO 8 ELEV. av] madins oF
+HOM I 99 Axo ons conve [4° OF Curve! X° PowT
+
+a 1M Q Q INV 3 INV 4  %° COMF. 14, * cone.
+ifayale fz Ss 4 23 T Ss V2isleis
+
+ 
+
+ 
+
+e °
+
+(or Sudden Contraction) WE: Element of zero Jength
+
+Description
+Required card identification Characters.
+
+Station at the u/s end. If Sta. 1 is left blank
+it will be set cqual to Sta. 1 at the u/s end of the
+previous element.
+
+Invert elevation at the u/s end. If INV 1 is lett blank
+it will be set equal to the invert elevation at the u/s cnd
+of the previous element.
+
+STA 1 = STA 2
+INV 1] = INV 2
+SECT. 1) Must be without piers.
+SECT. 2.) Sect. 2 may have piers (max. 10)
+Card Col. Variable
+ls 2 WE
+4-12 STA 1
+13 - 19 Inv 1
+20 - 22 Cross Sect.
+
+32
+
+Ident. No.
+
+Kc
+
+A number assigned on Form No. 2 to identify a specific section
+used at the u/s end.
+
+A factor for conputing the loss at WE (if left blank
+program uses 0.5).
+
+legend XXXX.XX Required Data
+YYYY.YY Optional Data
+
+ 
+
+IM
+
+===== p-037 =====
+
+===== p-038 =====
+
+===== p-039 =====
+7.1.3 CD CARD CHANNEL DEFINITION
+
+32
+
+===== p-040 =====
+
+===== p-041 =====
+
+===== p-042 =====
+7.1.4 PTS CARD "X & Y COORDINATES"
+
+35
+
+===== p-043 =====
+LOS ANGELES COUNTY FLOOD CONTROL DISTRICT Page____o
+HYDRAULIC ANALYSIS COMPUTER PROGRAM - Name
+FOSIS: (FORM NO, 3)
+
+Date
+
+ 
+
+SERIE
+
+Project
+
+et, sy)
+way vou
+
+        
+  
+
+      
+
+      
+       
+
+    
+   
+
+      
+        
+
+Pt. Heyl
+
+xO} vou)
+3}4}35
+
+Pt. Ulnyyd
+mony van
+
+Pt. Ula)
+wap voud
+
+Pa. in,y)
+wou
+
+     
+
+    
+
+         
+  
+
+    
+
+        
+
+         
+
+        
+  
+
+       
+
+wo
+
+  
+
+7
+
+frregular Channel Cross Section Points (X,Y) Card "PIS".
+
+The P'S card is used in con junction with the CD) card to define irregular channel cross sections
+(Chan. ‘Type No. 5 or No. 6).
+
+Card Col. Variable Description
+ls 3 PTS Required card identification characters.
+w
+» 4-6 Cross Sect. The number assigned on the CD card. *
+Ident. No.
+7-8 No. of Points Specifies the number of points i (X,Y) in a cross section.*
+9 - 68 Pt i(X,Y) The X and Y coordinates of the points in a cross section
+x(i), Yi) entered in consecutive order fran left to right.
+
+(minima 3 pts and maximan of 99 pts).
+
+Pegend  XXX,XX Required Data
+¥YYY,YY (ptional Data
+
+* If more than one line (card) is required to define a cross section the Ident. No. and
+the No. of pts. are entered on the first Line (card).
+
+  
+
+Sld
+
+===== p-044 =====
+7.1.5 Q CARDS
+
+ 
+
+37
+
+===== p-045 =====
+Page ot Date
+LOS ANGELES COUNTY FLOOD. CONTROL DISTRICT ee RN a
+
+Nome
+HYDRAULIC ANALYSIS COMPUTER PROGRAM ~
+_FO515 (FORM NO. 4) Project
+
+     
+
+  
+
+Q Q at System
+
+  
+ 
+     
+
+Q
+Factor
+jens
+
+    
+     
+
+           
+
+   
+
+          
+
+    
+
+SI6f 7] alo.
+
+    
+
+    
+
+1] 213] 4; ojo} 7) eo
+
+   
+
+ 
+
+OT 7 olor al fz) al4ielelzie ‘ais 4]6[6}7ieje) 8) 1{213|4|slelzlalo 273] 4/6] 6}7
+
+ 
+ 
+ 
+
+ 
+
+  
+
+tied
+ARAYA
+
+tlalajaisfel7jeje
+
+e
+tf2
+
+  
+ 
+
+ 
+        
+
+      
+
+   
+
+     
+
+     
+
+      
+
+    
+
+    
+
+S[e] Tele
+
+  
+
+Sel 7e}e|
+
+ 
+
+1(2}3] 4|sfel7iele
+
+ 
+
+ 
+
+ 
+
+ersieisiel7
+
+ 
+
+i213] 4IJolelrlele
+
+ 
+
+ 
+
+ 
+
+ 
+
+']273/ 4] 6) ei riejel Ali falstelelelrielo
+
+ 
+
+Q CARDS
+
+The first Q card is a required card to specify the Q at the headworks.
+
+Card Col. Variable Description
+L oO Required card identification character.
+1} - 18 Oat S.H. Q in cfs at the headworks.
+Second, ‘Mird --~ nth Q card
+
+BE
+
+these are optional cards used to obtain w.s.Ayl profiles for different £low v
+
+ates
+in the system (see Sec. 3.3.3 for program Limitation)
+
+Card Col. Variable Description
+1 Q) Required card identification character.
+Jl - 18 Q at S.N. New Q at the system headworks.
+
+21 - 25 Q factor A multiplier which alters all lateral inflow in
+
+the system,
+
+Tegend XXX,XX Required bata
+YYY,YY Optional pata
+
+===== p-046 =====
+7.1.6 COMMROL CANS
+
+ 
+
+39
+
+===== p-047 =====
+Control Cards
+
+The District user need generally not be concerned with the control cards.
+However, if additional data on specific runs is required the following options
+are provided.
+
+Control Card No. 1 - (trace switch card)
+
+This is a required card that is placed ahead of the title cards. A
+"O" placed in CC 1 results in the regular composite water surface
+profile printout. (the District's Data processing center always
+includes this card with a O in CCl unless otherwise instructed.) If
+"1" is placed in CCl the element file will be included in the print
+out.
+
+Control Card No. 2 - (JDEBUG)
+
+This is a required card that is placed immediately before the Q CARDS.
+A 0 (zero) is placed in CCl results in the regular composite water
+surface profile printout and plot. (The District's Data processing
+center always includes this card with a O (zero) in CCl unless
+otherwise instructed) A "1" placed in CCl results in the regular
+composite watersurface profile print out and plot and in addition
+prints out the lower and upper stage profiles and prints computational
+flow. A "2" placed in CCl results in the regular composite water surface
+profile print out and plot and in addition prints out the lower and
+upper stage flow profiles.
+
+40
+
+===== p-048 =====
+7,2 SAMPLE INPUT
+
+ 
+
+41
+
+===== p-049 =====
+ 
+
+ 
+
+Los Angeles County
+Flood Control District
+
+DATA CENTER JOB WORK ORDER
+
+ 
+
+DATE alanrlis |
+PATE WANTED Same |
+
+IDTVISTON Cer St Gn ed
+PROGRAM No. TO BIS”?
+
+Punch
+Verify
+Reproduce
+Corrections
+Interpret
+Sort
+
+Merge
+
+Computer On-line -
+Off-line Listing
+
+ 
+
+ 
+
+\L\
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Job Requested
+
+ 
+
+ 
+
+ 
+
+ 
+
+SPECIAL INSTRUCTIONS:
+
+Laat Cago ig A
+> Cano
+
+ 
+
+ 
+
+ 
+
+8 [NAME Gavin Fano mason
+os
+
+22 PHONE +088
+
+S| Room 1QS-e
+
+ 
+
+ 
+
+ 
+
+ 
+
+3
+
+We FCO 1/78 7
+
+S2
+
+===== p-050 =====
+LOS ANGELES COUNTY FLOOD CONTROL DISTRICT Pages / OLS Dote_a/arlig
+HYORAUL|C ANALYSIS COMPUTER PROGRAM Name
+
+Fasis (FORM NO. 1) Project Nbo. B20.
+TiO ]9{<1 1 12/3/4158 0[2]3/4)5 6}? 0)2]3/4[Sje/7folejxiii2i3 MUR GHOOGUOo
+
+ 
+
+: *# P&B AS50r4
+
+tjajsj4{siel?
+!
+
+SECT ENT NO, ® Gtev. ar
+
+, sta | INV | FORM NO. 203 ‘ 00 ano one or abe Pour
+: fofne Q inv 3 INV 4 lo,d*come Jo, a°conr
+tl2l3/4|o HHOBADGH fafsfals{e NAAN AGH
+
+C]
+
+ete jo te fa
+
+It
+’
+’
+
+ote te 10
+te
+
+ste jo te te 1% fe te jo ge jo fod
+Te te t@ te te |e le to te fe
+
+iw le iw pe tee fe te tee i
+" o i
+
+o le te to to te to lo te se te te te
+
+we ve le |e (@ ye je 10 to 1e je (o t@ le to je je se jo
+
+7 es te ve te fe fe te te fe
+ve 1s te Je te je te le je te
+
+tee te
+cv. 1s te te te 10 10 1@ te to le te
+
+ote te to te (e to +e to Je
+
+ 
+
+rt tf2]sla]s/6[z]ejo|4]1 2/3] 4]3/6|7 lels|a Talo! (273j4j5iel rie {]2|3}4is{e ®
+
+===== p-051 =====
+LOS ANGELES COUNTY FLOOD CONTROL DISTRICT Page 2013 _dgte_2/23/ 19
+
+ 
+
+HYDRAULIC ANALYSIS COMPUTER PROGRAM Name_Gaagvint J Fe oegsons
+FOSIS (FORM NO. 2) Projec)__Ms 20>.
+
+WO oF} ave wioTH] HEIGHT = Jpase woth | 21 ta Uta)
+
+rurns| OF PER: Vien avira
+Wd) OF PIERS | pusgteR | view, 1 [view ai] vina.si] vien.q)| vipa.) [view on [vira.t [view w [viea-a1 vier.)
+i Tfolo]gf t2|3]a[o]e [re tfa]a}a]s] [aye] alah fas Jas
+
+10 ww
+oe be iw te ie je te fe je
+eo Te se 4e te fe |e ye fo
+
+18 te
+5
+eo (@ fe |e je te te le fe
+
+s
+:
+qs
+&
+e
+2
+:
+:
+4
+.
+°
+As
+
+1s te 10 tole je te mm te (oe 10 Ve
+
+ce 10 ~~ 1s uw to te wm te
+ie tee te 10 1 te 10 to
+n 7 .
+oe |e +e -e te |e 'e 1@ 10 |e 10 {0 le teae
+ole le tite te je te te
+oie je te {* te je fe te
+
+wie te
+
+ 
+
+— Penns seer ‘oe .
+at fe (e te te 10 10 10 10 50 te le le le ie fo je te fe
+
+ie te ts te te je
+
+===== p-052 =====
+ 
+
+Page 2 01.5 oop afar/79
+LOS ANGELES COUNTY FLOOD CONTROL DISTRICT ray cansvicy els Poocteon
+HYDRAULIC ANALYSIS COMPUTER PROGRAM
+
+FOSIS (FORM NQ. 4) Project Kio. SAO DB
+
+ 
+
+oo
+
+ 
+
+at System Q
+Factor
+
+~
+=
+
+8 6 afeys 7 t 1fata]4jejel7jeelAiiiels|stelely ajats 7Tyeje
+
+c te je te je jo te
+
+e fe t@ fe fo fe te fo ye fe je |e je je fe
+
+3)5)3)2)8]s/s|s|s/als|aim(=|sle|e|~|oja a) u|a|-
+
+LJ
+a
+
+Hei Ss[afopal7ia tjejste 7 'FeLs|sfopelrpejel sli fzisjefojej7jejol ki sf2jaleiole)rielelAliials eelrisie
+
+===== p-053 =====
+Los Angeles County
+Flood Control District
+
+DATA CENTER JOB WORK ORDER
+———
+
+area /a8/7S
+PATE WANTED Same |
+
+biviston Dtesicnu
+PROGRAM No. 4- O 5S\5P
+
+Punch
+Verify
+Reproduce
+
+Corrections
+Interpret
+{Sort
+
+Merge
+Computer On-line —
+Off-line Listing
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+MN
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+Job Requested
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+SPEC TAL INSTRUCTIONS:
+
+Lascv Caao 1S A
+
+@ aap
+
+ 
+
+ 
+
+ 
+
+=
+
+e
+
+5 NAME Samani i. Swann
+i 2[ PHONE Coes
+
+E [ROM jane
+
+ 
+
+ 
+
+ 
+
+ 
+
+1
+
+46
+
+===== p-054 =====
+
+===== q-055 =====
+LOS ANGELES COUNTY FLOOD CONTROL DISTRICT — page_2_o13_ba.2/28/79
+
+HYDRAULIC ANALYSI§ COMPUTER PROGRAM Name aman J. Shahin _
+FOSIS (FORM NO. 2) poject.Ballona Creek.
+
+ 
+
+wo orfave winty| HECNT pase worn] 2. zn tine
+
+P6/PibAS| GF FIERB | unsten |“ virn. [vin ai] view ai | vion.ai| viene) [viene) [vien.7) |vien @) [vien.e) [viral
+Wfa]a}elsie]7je}si pl: i243) U ij Ss 412] 3]4 [5] 6] F}e) oni t 2) 314) 9 1Ri'12]3/4{5}6i 7 lejeiajel2is
+
+:
+°
+le
+le
+
+The te te le je te te |e te le te
+
+°
+:
+2
+.
+.
+2
+:
+.
+.
+.
+°
+2
+2
+2
+2
+.
+je
+.
+
+fo lo} |e [2]a}ats fe|7 {ola |4|«]z]3]a|5]s)rlels|2li{zlslalslelle
+
+ 
+
+===== q-056 =====
+z/s|a]a/s/e\x/=|5/2]=|/~|2/=]=|4|0|-
+
+0S ANGELES COUNTY FLOOD CONTROL DISTRICT eS pngenfei
+
+Q
+
+d
+tfa]s} fale] 7]/ulo
+
+tfe]3}4]5]6] 7] of ¢}
+
+HYDRAULIC ANALYSIS COMPUTER PROGRAM
+
+      
+
+Q ot System
+Headwork
+
+1[2}s] sfole} 7{e}o,
+
+tJe}s}<jole} ze}
+
+FOSIS (FORM NO. a)
+
+Q
+Foclor
+thelsfajofol 7telolat jel 3a} s{olel7jele
+
+‘fa 3} afofe} zjofel ati /2}3}<]stelzjale
+
+tfels|efolel7jale
+
+‘Jelsfalol el riele
+
+Nome : .
+
+Project BIYena Cree é
+
+4 ]2]3} 4j6[o{7]e]o] Bi sf2]3]4je]e}7jejo| Ali }2|sjsjojel7| aly
+
+s]z]3][e}oje| role} sis] 2] 3} e}ole} jeje) tls] alsielele|riele
+
+===== q-057 =====
+8.1
+
+8.
+
+a)
+b)
+c)
+dq)
+e)
+f)
+g)
+
+8.
+
+OUTPUT DATA DESCRIPTION
+1.1 Normal Output
+
+Listing of channel cross section definitions (CD card data)
+
+Listing irregular channel cross section points (PTS data)
+
+Listing of element input data
+
+Listing of title data
+
+Listing of computed water surface profile or pressure gradient data
+Plotting of the conduit and water surface data
+
+If additional Q's cards are inputed then multiple output will occur
+for each set of Q's
+
+1.2 Optional Output
+
+Program F0515P will provide, in addition to the above output, a listing
+of all lower stage water surface profile points and all upper stage
+water surface profile points.
+
+===== q-058 =====
+eehon
+eeeen
+ween
+enon
+Prerry
+BOSON
+
+2s
+
+Fun
+FAD
+FND
+FND
+FAD
+Fun
+
+ay
+100
+a
+NR
+arr)
+an
+
+f
+FF
+
+FE
+FEEFE
+FEFEFE
+FF
+fF
+FF
+Fe
+Me
+
+ 
+
+1
+1a
+a
+At
+A
+a
+i
+a "
+a a
+AE
+NA
+ant Fos dor
+a4) FOS TSP
+6) FOSTSP
+a4) FOS SP
+G41 FOSTSE
+961 Fosse
+
+ 
+
+ 
+
+ 
+
+PRREC REED EES faonea00 SHS 58 SN NANG a Sh5555554555  PPPPPPPPPPP
+FRFEREFEEER — ao0nan0NAN 554559555555 Vad 554559555555 — PPPPPPPPPPPP
+a) pan 55 von 96 rp pp
+00 on 00 498 nn 55 ve pp
+00 an on 45 wt 55 pe vp
+fre 00 00 00 585555555 wn 555555485 PPPPPPEPPPPD
+FE 00 00 00 5555455555 i 5555555555 PPPPPPPP PPR
+99 00 on 55 aw 55 PP
+oon0 aa 55 vw 55 PP
+on0 an 45 iw 55 PP
+QHANNNNNNO §—555555555555 TT ELITETL 555555555555 PP
+anonnnnn 55555555555 Taye 55855555555 pe
+9999904999 4h nM AAANAANAAA
+999994900990 4446 wn AAARANABARA
+aq a9 hh bh vant an AA
+99 aq 4G bh Ww An An
+a9 qa 46 ah mn AN AA
+999999009099 44646446464 ut AAAAADABANAA
+999999909099 4a4aQanganns Ww AAARARARAAAR
+9 44 W AK an
+a 4b w an AA
+ao aa 44 " ry AK
+aagngaqd0098 44 Vraedaaias AA rv
+aangaaqgag 44 Venureaien aA AA
+WING? ROWM ATOR 2.09.13 PM OR MAR Ta Ra yERY son
+Bina? RAM AIDA 2.09.13 PH OR MAR 79 RAPED Ha
+BING? RNOM ATOR 2.09.17 PM OR MAR 70 RG PRE san
+Witte? RM ALOK 2,09,13 PN OR MAR 70 ROVPRY an
+NENG? ROM ALOR —-2,09,13 PM OR MAR TO RALERE SYS 164H 1H
+RING? Rd ALOR 2.00.13 PH OR MAR (0 Rel PRY SYS d8sn ait
+
+oe)
+aed
+ant
+ant
+cra
+ond
+
+NLD
+FN
+an
+ran
+ap
+inp
+
+Aero
+Asees
+Aeced
+Aeece
+Aenne
+Aoece
+
+===== q-059 =====
+FOSESE
+
+WATER SURE ACE PROETEE - Coaney ng Le
+
+PAGE 1
+CARD SECT CHUN oN tk AVE PEER WETOHT 1 nase mn 7R Iuv YEE) OQ) vesn vead oven) Yel yer) ven) vied yinoy
+CODF OM TYPE opteRS WENT OPAMP TER indie heap
+cn ' 1 0 on #40 TOR 9.0 M0 a0
+cn ? 4
+cn a 4
+cn 4 4
+
+ 
+
+===== q-060 =====
+WATER SURFACE PRAR IER = THIEF CARD LISTING
+WATER SURFACE PEORIEE - TETLE CARD UESTENG
+
+HEADING TENE NIT TS
+PRAG M9202 UNTT 1, STA 372420 TH TS800
+
+HEADING EENF M2 TS -
+
+SAMPLE PROBLEM ENTERED RY GARVIM PEDERSON DATE : FFA O27, Lora
+
+ 
+
+HEADING LINE BH 4 TS ~
+
+TYPICAL ROX AND PIPE STORM NRATN,
+
+VAGE
+
+Nu
+
+===== q-061 =====
+
+===== q-062 =====
+FON TaD PAGE Mh 3
+
+WATER SHREACE PROEIDE - PETER CARD EISE ite
+
+MATER SUREACE PROETER — FE EMEMT CARD LISTING
+NO FIED PRROUS ENCOUMTERED-COMPUTAT ION 1S NOW REG EMBING
+
+===== q-063 =====
+c
+
+Se WARNING NI. 2035 = WATER SURFACE FLEVATION GIVEN 15 LESS THAN AR FOALS INVERT FLEVATION TN HOWKOS, WOSSFLEV = INV + 10
+
+Li
+
+===== q-064 =====
+
+===== q-065 =====
+3770.00
+3797.14
+4R74,29
+VSL 49
+402,57
+4105.71
+41R2 AA
+4240.00
+SVT.
+6416.29
+449143
+456A,57
+4hO5.71
+4722 RA
+«ann.an
+GRTT.VG
+4956.79
+SO
+SIMALST
+SIRS,71
+5247 .AK
+8440,.00
+SOIT. 14
+5494,29
+5871.49
+SAGALAT
+s175.71
+5R07,AA
+sAKO.An
+SONTAG
+£034,290
+ALN
+AVAR.ST
+KAS.
+AV? AK
+Ae20,00
+HOOT
+6574.29
+HADDAD
+AU2A,ST
+ARAS.TI
+ARN? HA
+5960.00
+WAT
+T146,29
+TAT 49
+TPA ST
+TA45.71
+1427,8h
+7500.00
+
+140.48
+
+fiers tt
+SAMPLE
+TYPECAL
+
+TAS th
+
+Pa
+PRORERM ETERED RY GARVEN
+ROX AND PEPE Sint nears,
+
+cow " f
+cou u
+© "
+© "
+1 ©
+'
+!
+'
+1106 rae Mey
+
+ean
+epropesan
+
+Tht ne
+
+DATE:
+
+Tr)
+
+TON
+
+HEN
+
+re
+
+letyan
+
+Theta
+
+mu
+
+Mm9e4
+
+===== q-066 =====
+mores
+1. 6rnssaRy
+To INVERT FLEWATION
+= CRITICAL DEPTH
+= WATER SURFACE FIEVATION
+= HEIGHT OF CHANNEL
+= FNERGY GRADE LENE
+= CURVES CROSSING AVER
+= ARTOGE FMERANCE OR EXIT
+= WALL ENTRANCE OR EXTT
+ATIONS FOR PUENTS AT A MP MAY NOT
+
+a<axnmren
+
+2. St
+
+ON
+o
+
+He
+
+PLOTTED EXACTLY
+
+===== q-067 =====
+
+===== q-068 =====
+
+===== q-069 =====
+ 
+
+HEADING LINE MT TS -
+
+ 
+
+HEADING LINE MH 2 TS -
+
+HEADING LENF NO ATS
+
+Oy
+ut
+
+FOoS5 TSP
+
+WATER SURFACE PROFIFE ~ SETEE CARD LISTING
+
+WATER SURFACE PROEEEE = DETER CARO TESTING
+
+WALLOMA CPOFEK 4 STA 206800 Th 255400
+
+SAMPLE PRORLEM ENTERED RY SAMAN 1, SHAHIN MATE : FER 27, 1979
+
+TYPICAL TRAPE7MIDAL CHANNEL NETH PIERS
+
+EAGE
+
+wu
+
+===== q-070 =====
+Pospae PAGE me?
+
+WATER SUREACE PROEIEE = TETDE Carb TESTING
+WATER SHREACE PRORTIE = FEEMENT CARD LEST ENE
+FLEMENT NY 1 ES A SYSTEM CUTDEE , . *
+WS DATA STAT TON INVENT Sta wes ttiw
+2nenn,n0 a5 ’ oo
+FLEMENT NY 2 1S A WAC « * *
+W/7S DATA STAT In INE E SHEET N PANTS ANGLE am eT MAN I
+21 200,00 10,98 1 O.016 on 0.0 an o
+FLEMENT Nit JIS A RRIDGE EXTT *
+7S DATA STATION PMVERT SECT
+210N.N0 10,05 ?
+FLEMENT NOD 4 1S A BRACH « * *
+uW/5 DATA STATION INVFRT SFOT N RANTS ANGLE ANG PT MAM HI
+avana.no 1 2 0.0146 o.0 0.0 0.0 0
+FLEMENT NN 5 15 A ARTDGE ENTRANCE .
+W758 DATA STATION INVERT SFEE FP
+2btAo.An Vet ' 0.670
+FLEMENT N64 TS A REACH © * *
+H/S DATA STAT TOM INVERT SECT N RADINS ANGLE ANG PT MAN
+PPM ALN 1 0.014 1.0 0.0 0.0 0
+FLEMENT MYT 1S 8 REACH * . .
+HW/S DATA STADE INVERT SFCL ” RADIUS ANCHE ANG PT MAN
+gQ 27419,76 5,00 1 O.01e 0.0 o.0 0.0 0
+FLFMFNT NO AOS A REAL * * *
+UsS DATA STATION INVERT SFCT N RADIUS ANGLE ANG PT MAN Ht
+P26K0.HR 1S 1 o.016 a0 0.0 0.0 0
+FLEMENT NN 9 1S A RARER EXIT *
+WS PATA STATION INVERT SECT
+P2660.6R SATE a
+FLFMENT N10 TS A REACH * * *
+W75 DATA STATION INVERT SECT N RANINS ANGLE ANG PT MAN oe
+P25K0.6H 15,97 3 0.014 oe 0.0 o.0 0
+FLEMENT NO V1 TS A RR TG ENTRANCE *
+W758 DATA STATION INVERT SECT FP
+22560.68 15,37 1 0.470
+FLEMENT ND O12 1S A RFACH * ’ *
+W/S NaTA STATION INVERT SECT N RADINS ANGLE ANG PT man 4
+25500.9n 23,08 1 0.016 o0 0.0 0.0 0
+FLEMENT NL 13° TS A SYSTEM HEANWNRKS * *
+W/S PATA STATION INVERT SECT . wos FleY
+25500.09 24,98 ' oo
+
+MAUFDIT FRRARS ENCAUNTEREN-COMPHTATINN 1S NOW REGINNING
+
+===== q-071 =====
+Se WARNING ML 2 oe - WATER SURFACE
+
+FURWATION CVE ES LESS THAN GM HOUALS INVERT TEEVAT TIN Tar sinwuns. Westy
+
+ 
+
+INY 8 oi
+
+ 
+ 
+
+sg
+
+===== q-072 =====
+
+===== q-073 =====
+hosts pace ?
+WATER SURFACE PROFIDE LEST EMG,
+RALLOMA CREEK 4 STA 208000 TO 255400
+SAMPLE PROKTEM ENTERED AY SAMAN 1. SHAMIM NATE : FEN 27 4 Jao
+TYPICAL TRAPE7OIDAL CHANNEL WITH PEERS
+
+   
+
+STATION Invent nee te Wes, a ve ver PMEREY — SUPPR CRETIOAL NET, WASHES aA Mn AVAPR
+FLEY ot Fiaw FLEY WEAN GRNFLL LEY bei nha 10 an, wren
+V/FLEM so Sk AVE NE NOAM HEP TE oe
+PERROER SE HHEEE OER OCO SOE OOHORE ROSE SESE SERENE MS SESE SEEDED OULD SEO REESEE OHSS OROREEEDEEASSES ERG CEO RSOEHOESO ESTES eseece
+2244048 WS.11 17,582 32.662 SASDO.N  AS.AL 1a.tR2 42.0466 00 20.055 30.00 RDLN0 800? as
+100.00 9.00240 00.3727 0.42 VALS at 3.00
+27540.48 V5.aT Taha APLN26 HRHQOLN 2ST 19.460 41h 0.0 20,055 VO.00 RO,D0 A002 as
+RRIDGE ENTRANCE 3.00
+2250.48 19.37 TAL SAB AL.9%H —HAHH0.N0 27,623 1D 44,4648 0,0 19,840 0.00 AN.000 3,00 9 OL0
+RAN.S? 9.00242 200246409 2.14 Va,as7 4.00
+3 2ANG1.20 VT.AR ALTAR AGIA SAHOO.O  24,RG TELAT 44.605 0,0 19,A40 40.00 ROLO0 Ao OL
+1146.95 0.00242 002251 2eh2 Va,asT 3.00
+PEAKS 20.73 11,22 SALN57T 5500.0 25.59 10,110 GR22T 0.0 1a. Hn 40.00 AND. 4.000 0 OL
+497.35 0.00242 -001aT2 0,9R WA.387 3.00
+25103.50 22.94 17,922 39.962 5R500,.N 24,40 9.246 49,208 0.0 1a,nag 30.90 AM.NN 34.00 0 Oo
+PORK? 9.00242 2001728 O44 VA.asT , 4.00
+P5952.12 22.69 DASA 4b.Pt2  HHHON.O  2AL2E 405 46a 00 rena 40.00 8OLNO 4.00 8 OO
+W1A.02  O.00242 O01806 O.1R Vay aaT v.00
+PEGARL IG 23.00 19,474 42.172 5A500.0 22,18 TAG 49,81F O00 19.040 1.00 ROL00 ND
+APLAR 0.00242 2001326 One VA.aST 400
+75500.00 23A.0R 19.8 2.910 5RHNO.N ALLIS Ca 4GAN55 a0 1e.8an 19.000 RONDO nn
+
+===== q-074 =====
+8S
+
+20400.00
+20700,00
+?nann.on
+20900.00
+7ya00.00
+aitoo.nn
+2b2AH,.a0
+71300.00
+?i4no.o0
+2ysnn.o0
+?iAnn,00
+71700.00
+?iAnn.aa
+2190.00
+?2000,00
+?2100,00
+?7200.00
+22300,00
+27400.00
+27500.00
+2?800,00
+27 700,00
+?2R00.00
+22900,00
+2300.00
+23900.00
+24200.00
+73a00,00
+23400,00
+23500,00
+23400.00
+23700,00
+?arno.n0
+23900.00
+panno.0n
+24100,00
+74700.00
+24300,00
+24400,00
+24500,90
+Peann.an
+26700,00
+?ernn.an
+74900.00
+?sano.o0
+2s1nn.00
+25200.00
+25300.00
+?540n,00
+26500.00
+
+ 
+
+RAPE ANA COEEE 6 STA 2960R0 EN 2645400
+SABPER PRUREEM FHEPRED RY SAMAN 1, SHANEEN DATE 1 FER at, dara
+TYPICAL TR APE ZOTDAL CHANNET WET PIERS
+4 ‘ ‘ "
+TARA RRA RAR AR AA AAA A ABABA RAR BAAR AKA BAR BRRACR RAR AARRARADARARBBERBRREY
+' W © F “
+TAR AAR AR ARA AAR AAA AA AB ARBARRARARAAARARAHARARRAC AABBARABRARAAARABRER KAN
+' W © Fou
+1 w l oo
+w © re
+w € er
+
+' W (a fot
+
+1 W € + '
+
+TAAAR ABH ARAAAARABARARAAAARAARARRARARARAUARARABRC AARAARARRABRERARARE ARAL
+
+' 4 c F '
+
+PARRA AA AH AA BARA AN BARBARA ARR BARR ARARTANWRRBARC ARK RAIRRARRARRARE RAR
+' w c & "
+' W fe ‘ "
+1 w ‘ ‘ "
+i) W ' "
+i woe ‘
+1 we '
+9.54 1a.Ag 1A,25 77.60 Pah Wea ABAD 40,02 bad Gna
+
+nx
+
+RE
+
+poeee
+
+RED
+
+ae
+
+ 
+
+===== q-075 =====
+Nore s
+1. GEASSARY
+= INVERT FLEVATION
+CRITICAL DEPTH
+WATER SURFACE FEEVATIIIN
+HEECHT OF CHANNED
+ENERGY GRANDE | INE
+= CURVES CROSSING NVER.
+WRENGE ENTRANCE OR EXIT
+Yo = WALL ENTRANCE OR FXET
+2. STATIONS FAR PAINTS AT A JUMP MAY NOT BE PLOTTED EXACTLY
+
+nnn
+
+ 
+
+ 
+
+===== q-076 =====
+9.1 ERROR MESSAGES AND EXPLANATIONS
+
+70
+
+===== q-077 =====
+
+===== q-078 =====
+
+===== q-079 =====
+
+===== q-080 =====
+.1.3 ERROR MESSAGES IN SEQUENCE CHECKING THRU CHANNEL
+DEFINITION DATA
+
+1) NO SYSTEM HEADWORKS CARD - CANNOT TELL WHERE THE START
+OF CHANNEL DEFINITION DATA IS - NO PROCESSING
+
+There must be a system headworks card at the end of the element
+cards just preceeding the channel definition cards. Check input data.
+
+2) CHANNEL DEFINITION DATA (CD) DID NOT FOLLOW THE SYSTEMS
+HEADWORKS CARD - CONTINUING TO LOOK FOR CD OR PTS
+
+There must be at least one CD card following the system headworks
+card, and all CD cards follow the system headworks and come before
+the cross section points (PTS) cards. Check input data.
+
+3) NO CHANNEL DEFINITION (CD) OR CROSS SECTION POINT CARDS
+(PTS) WERE RECOGNIZED ~ CHECK DATA
+
+There must be at least one channel definition card following the
+system headworks card. Check input data card code columns.
+
+4) NO CHANNEL DEFINITION CARDS BEFORE CROSS SECTION
+POINT CARDS - CHECK DATA
+
+Check order of input cards. Element cards ending with system
+headworks must be followed by at least one channel definition card.
+Cross section point cards follow the channel definition cards.
+
+5) INVALID CHANNEL TYPE ON CHANNEL DEFINITION CARD
+ITYPE =X SECT = Xxx
+
+ITYPE is the channel type requested and SECT is the section number
+the channel type is specified to define. Channel type must be a number
+between 1 and 6, Check and correct this CD card.
+
+6) NO CROSS SECTION POINTS ENCOUNTERED - ASSUME NO
+IRREGULAR CHANNELS
+
+No irregular channels or cross section points are indicated for
+this problem. This is a warning message. Processing wiil continue.
+
+7) INVALID CARD CODE ENCOUNTERED WHILE PROCESSING CD AND.
+PTS CARDS CODE = Xxx
+
+After the first CD card a card was found which did not have a code
+of CD or PTS. CODE indicates the invalid card code which should
+be corrected or placed in the correct order.
+
+~1
+ib
+
+===== q-081 =====
+8)
+
+NO SYSTEM HEADWORKS CARD BEFORE CHANNEL DEFINITION
+OR CROSS SECTION POINTS
+
+The system headworks card was omitted or is out of sequence. It
+should be the last element card and should immediately preceed
+the channel definition cards.
+
+~1
+
+oa
+
+===== q-082 =====
+9.1.4 ERROR MESSAGES IN SEQUENCE CHECKING CROSS SECTION
+
+1)
+
+6)
+
+POINTS CARDS
+
+INVALID OR MISSING NUMBER OF POINTS VALUE - MUST BE
+BETWEEN 3 AND 99. CODE = XXX ISECT = XXX NO PTS = XX
+
+The number of points value is in error or the card is out of sequence,
+make sure this is supposed to be the first card of a cross section for
+the section points. CODE is the card code, ISECT is the section number
+and NO PTS is the number of points indicated. Correct the invalid card
+and resubmit.
+
+INVALID CARD CODE FOR CROSS SECTION POINTS
+
+While processing PTS cards a code not equal to PTS was found.
+Either wrong or out of sequence. Correct the data error.
+
+STARTED ANOTHER CROSS SECTION GROUP BEFORE PREVIOUS
+GROUP WAS COMPLETED.
+
+A new cross section group was indicated (no of points was given) before
+all the points indicated by the previous the number of points were read.
+Check card sequencing and make sure the number of points is only on the
+first card of a section and is correct with the number of points to be read.
+
+SECTION NUMBER IS INVALID OR MISSING - MUST BE BETWEEN
+1 AND 200 CODE = XXX ISECT = XXX NO PTS = XXX
+
+The sectio21 number given is in error. CODE is the card code, ISECT
+is the invatid section no. and NO PTS is the number of points. Correct
+the invalid cross section points card and resubmit.
+
+END OF FILE BEFORE ALL POINTS WERE READ ON LAST CROSS
+SECTION
+
+The last input card was read before all the points indicated to exist
+in the current cross section were read. Supply the remaining cross
+section points cards to complete the section or correct the number
+of points indicated to define the section.
+
+END OF FILE ON CROSS SECTION POINTS
+
+The last cross section points card was read and processing in this
+program is completed.
+
+NO CHANNEL DEFINITION RECORD FOR THIS SECTION CODE -
+GOING ON TO NEXT CROSS SECTION SECT = XXX
+
+There was no channel definition or an invalid channel definition was
+given at the corresponding section number so no processing is done on
+these cross section points.
+
+===== q-083 =====
+8)
+
+MISSING NUMBER OF POINTS FOR CODE XXX FOR SECTION Xxx
+
+The first card to describe the cross section points of a section did
+not have the number of points value to indicate how many points are
+to be read to describe the channel. Make sure this is supposed to
+be the first card of the section points and supply the number of
+points value for the section; if it is not supposed to be the first
+card of the section points put the cards in their proper sequence.
+
+77
+
+===== q-084 =====
+9.1.5 ERROR MESSAGES IN CHANNEL DEFINITION PROCESSING
+
+1)
+
+3)
+
+4)
+
+5)
+
+6)
+
+SECTION NUMBER INVALID OR MISSING, DATA CANNOT BE
+WRITTEN TO THE OUTPUT FILE
+
+There was an invalid section number on a CD or PTS card. Section
+number must be between 1 and 200. Correct invalid data.
+
+INVALID VALUE FOR THE NUMBER OF PIERS - MUST BE BETWEEN
+0 AND 10 IF GIVEN
+
+The number of piers on the CD card is invalid. Correct the invalid
+data.
+
+AVERAGE WIDTH OF PIERS IS INVALID OR NOT GIVEN WHEN
+THERE IS A VALUE FOR NUMBER OF PIERS IN THE CHANNEL
+
+When number of piers is given there must be a value for average
+width of piers. Correct whichever field is wrong.
+
+CHANNEL HEIGHT IS INVALID OR IS NOT GIVEN
+Correct the height data in the channel definition.
+CHANNEL DIAMETER IS INVALID OR IS NOT GIVEN
+Correct the width data in the channel definition.
+CHANNEL WIDTH IS INVALID OR IS NOT GIVEN
+Correct the width data in the channel definition.
+
+THERE IS A DIFFERENCE BETWEEN THE NO. OF PIERS AND
+THE NUMBER OF VALUES FOR PIER DEPTHS
+
+If fewer depths are given for piers in an irregular section than the
+number of piers indicated, then the remaining pier base values must
+be added even if they are 0.0. If more depths are given only the
+amount up to the number of piers declared will be considered.
+
+78
+
+===== q-085 =====
+8.1.6 ERROR MESSAGES IN CROSS SECTION POINT PROCESSING
+
+1) ENCOUNTERED A POINT WHERE X = 0 AND Y = 0 BEFORE ALL
+THE INDICATED POINTS WERE PROCESSED - ASSUMING ERROR
+
+Only the first coordinate of the cross section points can be 0, 0 -
+otherwise the program cannot distinguish between blanks and zeroes.
+If point desired is 0, Ouse .01, .01 for approximate data. Correct
+invalid data.
+
+2) THE CROSS SECTION POINTS ARE OUT OF SEQUENCE FOR AN
+IRREGULAR OPEN SECTION - MUST BE COUNTER - CLOCKWISE
+
+FROM MINIMUM X
+
+Check the sequence of points on the cross section point cards for
+the data which is out of order.
+
+3) THE CROSS SECTION POINTS ARE OUT OF SEQUENCE FOR AN
+IRREGULAR SECTION - MUST BE COUNTER - CLOCKWISE FROM
+MINIMUM X
+
+Check the sequence of points on the cross section point cards for
+the data which is out of order. When maximum X is reached the
+following X values must continually decrease.
+
+4) MAXIMUM Y IS NOT AT EITHER SIDE OF AN OPEN IRREGULAR
+CHANNEL ASSUMED BAD DATA AND PROCESSING IS STOPPED
+
+For some reason maximum Y was not at the end of an open irregular
+channel, Check input data and correct if wrong, otherwise see
+programmer. : :
+
+===== q-086 =====
+
+===== q-087 =====
+
+===== q-088 =====
+
+===== q-089 =====
+
+===== q-090 =====
+we
+3)
+
+25)-
+
+THERE WERE NO RECORDS FOR ELEMENT XXX IN WRITEN;
+
+The element number is printed. This is a warning message to indicate
+there was no U/S or D/S processing for this element. Check the U/S
+and D/S profiles (print switch = 2) to verify this. If there is data
+there is an internal problem, if there is no data check the construction
+of the element. Processing continues with the next element.
+
+NO PLOT GENERATED, BAD DATA OR NOT ENOUGH POINTS, 3 OR
+LESS;
+
+If there are only 3 elements being run no plot will be generated, other-
+wise there was a problem in processing one of the elements and there
+is an internal problem. This is a warning message and processing
+continues.
+
+ELEMENT NUMBER XXX HAS ADJACENT ELEMENTS WHICH ARE
+IN ERROR;
+
+The element number is printed. There is an error in the sequence of
+elements submitted (such as bridge exits back to back) which are not
+allowed. Check the sequence of the elements, correct the error, and
+resubmit the data. This is a user error, sequence checking will
+continue but actual processing will be stopped.
+
+XXX DEPTH COULD NOT BE FOUND IN ELEMENT XXX;
+
+Either normal or critical depth and element number are printed.
+
+There is either an error in function DCRIT or DNORM or there is a
+
+bad channel description. Hand calculate the value and if it is valid
+for the channel see a programmer. The elements will continue to
+be checked but no actual processing will take place until the error
+is resolved.
+
+IRREGULAR XXX VALUES ARE ZERO OR NEGATIVE, SET Xxx
+EQUAL TO ZERO, XXX = XXX, PIER XXX = XXX, IN XXX;
+
+Either force, area, or wetted perimeter values are printed from
+functions FORCEI, AREACI, or WETPI for irregular sections.
+The appropriate data could not be computed in this irregular
+section. The problem is internal. The cross section points used
+for the computation are probably distorted. See a programmer.
+The desired value is set to zero and processing continues but will
+probably be in error and processing will probably terminate before
+the end of the run.
+
+84
+
+===== q-091 =====
+26)
+
+to
+a
+
+PIER WIDTH IS WIDER THAN CHANNEL WIDTH IN XXX, DEPTH =
+XXX, PIER WIDTH = XXX;
+
+Either force, area, or wetted perimeter, depth, and average pier width
+is printed. The width of the number of piers at the given depth is wider
+than the channel width at that depth. This is a user error. Correct the
+input data and resubmit. The desired value is set to zero and processing
+continues but results will probably be erroneous and the program will
+probably terminate before the end of the run.
+
+DEPTH EXCEEDS XXX WITH FORCE TOO LOW IN FORCEM, TEST
+DEPTH = XXX, TEST FORCE = XXX, XXX = XXX, DESIRED FORCE =
+XXX;
+
+The iterated depth and force, the maximum or minimum depth, and the
+desired force value are printed. The desired force in the bridge exit
+could not be reached within the prescribed depth limits. The desired
+depth is set to zero and no processing is done in that end of the bridge
+exit. Processing continues with the next element.
+
+DESIRED FORCE IS OUT THE RANGE OF DEPTHS IN FORCEF, TEST
+DEPTH = XXX, TEST FORCE = XXX, XXX = XXX, DESIRED FORCE =
+XXX;
+
+The iterated depth and force, the maximum or minimum depth, and the
+desired force are printed. In D/S processing the desired force in the
+D/S end of the bridge entrance could not be reached within the prescribed
+limits of depth so the desired depth is set to zero and no computation is
+done in the D/S end. In U/S processing the bridge entrance was under
+pressure at the U/S 2nd so pressure flow calculations will be done.
+Processing is continued for pressure flow going U/S and in the next
+element going D/S.
+
+DESIRED FORCE IS OUT OF THE RANGE OF DEPTHS IN FWALL,
+TEST DEPTH = XXX, TEST FORCE = XXX, MINIMUM DEPTH = XXX,
+DESIRED FORCE = XXX;
+
+See Message 28 for D/S bridge entrance only use wall entrance instead.
+
+DEPTH IS OUTSIDE THE RANGE OF THE POINTS DESCRIBING THE
+CHANNEL IN XXX, DEPTH = XXX, YMIN = XXX, YMAX = XXX;
+
+Either force, area, or wetted perimeter values for depth and minimum
+and maximum Y values are printed. If the depth is not above maximum
+open flow depth there is an internal error, see programmer. If the
+depth exceeds maximum open flow depth raise the channel walls. The
+desired value is set to zero and processing continues but will probably
+be in error and processing will probably terminate before the end of
+the run.
+
+85
+
+===== q-092 =====
+31)
+
+33)
+
+34)
+
+35)
+
+36)
+
+UNABLE TO CALCULATE FRICTION SLOPE WITH MANNINGS
+EQUATION IN SF, AREA = XXX, WETTED PREIMETER = XXX;
+
+The area and wetted perimeter are printed. Either the area or
+wetted perimeter should be less than or equal to zero. This is an
+internal problem, see programmer. Processing is stopped.
+
+CRITICAL DEPTH MAY BE INACCURATE IN ELEMENT XXX,
+INCREMENT = Xx;
+
+The element number and increment value are printed. If the
+increment is large then critical depth is probably above the top of
+the channel but is set equal to the channel height. If the increment
+is small critical depth is probably pretty accurate but for some
+reason it cannot be computed precisely. This is a warning and
+processing continues.
+
+Q VALUES IN THE JUNCTION ARE INCORRECT FOR DEPSMP,
+Ql = XXX, Q2 = XXX, Q3 = XXX, Q4 = XXX;
+
+The Q values for both U/S and D/S ends and for the laterals are
+printed. Q2 should equal the sum of the other Q's. If it does not
+there is an internal error in subroutine ELMCHG, see a programmer.
+If these Q values are in error, resubmit the input data with the
+correct Q values. Processing is stopped.
+
+A LATERAL ANGLE OF CONFLUENCE IS GREATER THAN 90
+DEGREES IN DEPSMP, FIRST ANGLE OF CONFLUENCE = XXX,
+SECOND ANGLE OF CONFLUENCE = XXX;
+
+The angles of the laterals are printed. This is a user error, check
+the values inputted for the angles of the laterals, they should be in
+degrees. Processing is stopped.
+
+INVALID PROCESSING CODE WAS ENCOUNTERED IN XXX,
+PROCESSING CODE = X, AND IT SHOULD BE 1 OR 2;
+
+Function DEPSMP, SUMM, or SUMP is printed with the processing
+code. The processing code should be 1 for D/S processing and 2 for
+U/S processing representing the known end of the element. This
+code is internally set just before the function is called so it is a
+programming problem. Processing is stopped.
+
+MOMENTUM AND PRESSURE CURVES DID NOT CROSS IN DEPSMP,
+SETTING DEPTH EQUAL TO UPPER LIMIT DEPTH PLUS ONE FOOT,
+DEPTH = XXX;
+
+The depth is printed. The intersection of the pressure and momentum
+curves was above the maximum open flow depth. For a closed channel
+pressure flow calculations will be executed, otherwise, processing
+will stop because depth is too high in an open channel. This is a
+warning message.
+
+86
+
+===== q-093 =====
+9.1.8 DEBUG MESSAGE
+
+NO COMPUTATION IN XXXX - A BREAK IN WATER SURFACE PROFILE,
+STATION = XXX, XXXX
+
+The station, subroutine, and paragraph number are printed. This is
+a notification message which identifies whether there was any
+computation for the U/S or D/S end of an element.
+
+Other messages printed in debug trace have the subroutine or function
+and paragraph number printed.
+
+87
+
+===== q-094 =====
+10.1 SYSTEM RECOVERY PROCEDURE
+
+If any job fails to process to a normal end for any reason, please
+
+contact the Data Processing Section and bring all pertinent information
+with you to aid in solving the problem.
+
+88
+
+===== q-095 =====
+11.1 PROGRAM LIMITATIONS
+
+1)
+
+2)
+
+3)
+4)
+
+5)
+
+6)
+
+8)
+
+9)
+
+3-28-82
+
+A maximum of 200 elements are allowed per run.
+
+A maximum of 50 intermediate points can be computed in a reach
+element.
+
+Critical depth cannot exceed 100 feet.
+
+Program will not compute the water surface profile when the friction
+slope is at one or greater.
+
+Open channel processing is limited to a depth ten feet above the height
+of the described element.
+
+Undulating bottoms cannot be calculated Properly in an irregular shaped
+section unless the depth of flow is above the undulations.
+
+The program will not accept vertical drops in invert elevations.
+Calculations in the Water Surface profile print out may be slightly
+inaccurate (to .001) due to rounding variables to be contained on the
+U/S and D/S data files.
+
+The invert cross fall "e" in inches is optional and may be used only
+with channel type two, a rectangular open channel or R.C. Box Sections.
+
+89
+
+===== q-096 =====
+
+===== q-097 =====
+
+===== q-098 =====
+These variables may have one of two suffixes
+
+1: Identifies the variable at the upstream end of an element.
+2: Identifies the variable at the downstream end of an element.
+
+Example: V1: is velocity at the upstream end
+V2: is velocity at the downstream end.
+
+Throughout this program: U/S is the upstream end
+D/S is the downstream end
+
+92
+
+===== q-099 =====
+
+===== q-100 =====
+
+===== q-101 =====
+12.3.1 AREA (A)
+The Area (A) of flow is a function of the depth of flow and the geometry of the
+channel or conduit section.
+2. CHAN. TYPE 1:
+A =D [bnet + 0.5 D (ZL+ZR)]
+
+2. CHAN. TYPE 2:
+
+A = [D « bnet] - [e+ bnet/24]
+
+w
+
+CHAN. TYPE 3:
+
+If D is less than Chan. height (H) see Process 1. Otherwise:
+A =H [bnet + 0.5 H (2L#2R)] - [0.25 (1 + NOP)]
+
+4. CHAN. TYPE 4:
+If D is equal or greater than Diameter
+A= rr (r)*
+
+otherwise
+A = (DR) \V2RD - (Dt + [72 (R)* 180] [Arcsin ({D-R)/R)] + 77 (Ryv2
+
+5. CHAN. TYPE 5:
+
+tear! Pen
+As d AX(i) [Y(D) - ¥(i)] + 0.5[Ox(i) - AS y¥(i)) - >» (bp) {Y¥(D) - ¥(P)}
+t-2 Pe;
+
+6. CHAN. TYPE 6:
+
+See Process 5.
+
+95
+
+9-28-81
+
+===== q-102 =====
+12.3.2 WETTED PERIMETER (WP)
+
+WP is a function of the depth of flow and the geometry of the conduit or
+channel section.
+
+1.
+
+CHAN. TYPE 1:
+
+I 2
+wp=p,\1+(z~) + \1+(zR) + (2+NOP)) + bnet
+
+CHAN. TYPE 2:
+
+ 
+
+WP = 2D (i + NOP) + bnet
+CHAN. TYPE 3:
+If D is less than chan. height (H) see Process 1. Otherwise
+
+we =pr\1+(ZLy +\j1 + (ZR + (2+NOP)} + (2bnet] + [H (ZL + ZR)]
+
+ 
+
+CHAN. TYPE 4:
+
+If D is equal or greater than pipe diameter (2R) then
+WP =227R
+
+Otherwise
+
+WP = [77 R/90} [ARCCOS ((R-D)/R)]
+
+CHAN. TYPE 5:
+
+5
+;
+
+z
+
+WP = v \Vrax@y -fayay + 2 [Y(D) - ¥(P)] - bp
+
+i
+im
+
+CHAN. TYPE 6:
+
+If D is less than Ymax see Process 5. Otherwise
+
+w
+é
+
+———_—__—_—_
+\bax@ar +f Aya +
+
+aa
+I~
+vu
+
+mM
+
+2 [Y(D) - ¥(P)} - bp
+
+"
+y
+v
+0
+
+96
+
+===== q-103 =====
+12.3.3 HYDROSTATIC PRESSURE (P)
+
+Pressure is a function of the depth of flow and the geometry of the conduit or
+channel section.
+
+1.
+
+wo
+
+i)
+
+abe
+
+ur
+
+CHAN. TYPE 1:
+2
+P=0.5(D) fbnet +D (ZL + ZR)/3], where bnet = b - (NOP -bp)
+CHAN. TYPE 2:
+2
+P= 0.5 [bnet (D)” ]
+
+CHAN. TYPE 3:
+
+If D is not greater than chan. height (H) see Process 1. Otherwise:
+2
+P = 0.5 (D) [onet +D (ZL+ZR)/3] - 0.5 (D-H) [(1/3ZL+ZR)(2H + D) + bnet]
+
+CHAN. TYPE 4:
+
+lf D is equal or greater than the pipe diameter then
+P= (D-R) 7c (R)*
+
+Otherwise: C = (D/R) and:
+
+ 
+
+P=(K /3) (uct = (2c) +3] \2c - (cy +f Z& (C-1)] [90 + ARCSIN ce-un}
+
+CHAN. TYPE 5:
+
+ 
+
+Camert Pam
+P= 0.5 )AXG) [D - Y@] + AX) AYG) [D - YG) +AY@)/3] -Y os bp [D - Y(P)]*
+as Ps)
+
+CHAN. TYPE 6:
+
+If D is not greater than Ymax see Process 5. Otherwise:
+tame
+
+P= » 0.54XUi) [D-¥@)]*+0.5 4x0) 4 ¥G) [D- vu) + AY@/3]
+S* ew
+- \ bp (¥max - Y(P)] [D - 0.5 Ymax - 0.5 Y(P)3
+Pe
+
+97
+
+===== q-104 =====
+12.3.4 DEPTH OF FLOW (D)
+
+Depth computation when area of flow is known.
+1. CHAN. TYPE 1:
+D=_1 bnet + \ [tone + 2(ZL + ZR) nih
+2+7Z
+
+2. CHAN. TYPE 2:
+D = (1/bnet) [A] + (e.bnet/24)
+
+3. CHAN. TYPE 3:
+Compute AH (The Full Area of a closed section).
+If A is less than AH see Process 1. Otherwise:
+D = HGL = Inv.
+4. CHAN. TYPE 4:
+Compute AH.
+If A is not less than AH
+D = HGL - Inv.
+Otherwise
+Find D by trial and error from Area of part full pipe.
+5. CHAN. TYPE 5:
+Find D by trial and error from Area of part full section.
+6. CHAN. TYPE 6:
+Compute AH
+Tf A is not less than AH then
+D = HGL - Inv
+Otherwise
+Find D by iteration from Area of part full irregular section.
+98
+
+9-28-81
+
+===== q-105 =====
+12.4 COMPUTATIONAL PROCEDURES
+
+Assumptions are: Steady one dimentional flow and incompressible fluids.
+
+12.4.1 BASIC EQUATIONS OF STEADY FLOW
+
+a) Equation of Continuity
+Al.V1 =A2.V2=Q
+b) Manning's Formula (friction slope)
+
+2 2
+Sf = { en/u.ses 4 (RH)3 J }
+
+c) Bernoulli's Equation (open flow)
+
+2
+D2+HV2+ AL Sfav=D1+HV1+ A&LSo where HV = V/ 2g
+
+d) Bernoulli's Equation (pressure flow)
+
+02+HV2+ ALSfav+Hm=D1+HV1+ ALSo
+
+where Hm is miscel. losses.
+
+e) Angle Point Loss
+Hapt = 0.0033 © HV
+Where © is deflection angle in degrees. The District recommends
+not to exceed 6°.-
+f) Bend Loss
+
+HB = 0.2 HV 4/90
+
+where <A is central angle of bend in degrees.
+99
+
+===== q-106 =====
+g) Manhole Loss
+Hmh = 0.05 HV (No. MN) where No. MH is number of manholes in a reach
+
+h) Specific Energy
+
+E+D+HV
+
+i) Pressure - Momentum
+
+P2+M2=P1+M1l=F
+
+where M = (Q)* / (Ag)
+
+j) Critical Depth Dc
+
+De is the depth of flow at minimun energy, to find Dc by parabolic method
+see References 12.6.4 otherwise iterate for Dc in the specific energy equat.
+
+Ec = f (De) = De + HVC
+
+k) Normal Depth Dn
+
+Dn is the depth of uniform flow and is found by iteration from Manning's
+formula
+
+A(RH)S =f (Dn) = [Qn] / [1.486 So ]
+
+100
+
+===== q-107 =====
+12.4.2 REACH ANALYSIS
+
+a)
+
+b)
+
+Open Flow
+Intermediate points are computed on the W.S. profile in a reach using
+the standard step method. The difference in velocity head between two
+adjacent points is held to a maximum of ten per cent.
+
+SL = (E2-E£1) / (So - Sfav)
+Pressure Flow
+EGL1+=EGL2+Hf+Hm
+Di = EGL 1 - HV1 - INV. 1
+If W.S. profile rises to the soffit of a conduit before the end of the
+reach or if the H.G.L. breaks seal before the end of the reach,
+
+minor losses are adjusted to reflect only the portion of the reach
+under pressure.
+
+Super Elevation (S.E.)
+
+Super elevation is computed in curving channels as follows:
+
+CHAN. TYPE 1: (Trap. Sect.)
+
+Subcritical flow: S.E. = 1.15 [HV/r] [b+ D (ZL + ZR)]
+
+Supercritical flow: S.E. = 2.6 [HV/r] [b+D (ZL + ZR);
+
+CHAN. TYPE 2: (Rect. Sect.)
+
+Suberitical flow: S.E. = HV b/r
+
+Supercritical flow: S.E. = 2 HV b/r
+
+101
+
+===== q-108 =====
+12.4.3 TRANSITION ANALYSIS
+If V2 is greater than V1 then
+
+Ht = 0.1 [HV2 - HV1]
+
+otherwise
+
+Ht = 0.2 [HV1 - Hv2]
+
+12.4.4 JUNCTION ANALYSIS
+
+AY = [(Q2. V2) - (Q1.V1) - (Q3. V3.COSO3) (1/g) (1/A ave)] + AL Sf av
+
+where A ave = [(Al + A2)/2]
+and AY = DI1+AH - D2
+
+HJ= AY+ HVl - Hv2
+
+102
+
+===== q-109 =====
+€04
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+ 
+
+LONGITUDINAL PROFILE
+
+ 
+
+ 
+
+T 1 Y
+: ! '
+:
+‘ am i
+slow ——___ | ' '
+:
+u , ‘Bees Fue _ a cwannes s
+: ‘
+: !
+: i !
+‘ :
+\ 4
+
+ 
+
+ 
+
+ 
+
+PLAN
+
+ 
+
+SSURE+MOMENTUM CURVES
+
+CENERAL MomdNTUM EevATION: 2
+PPro th 04 - ag) -P,-
+FcR ae Fe tata Oo Poe fae,
+ae I
+worarions!
+FTE UE* Peat cores gate tase ond devestonn
+of bridge conpattively
+1.0p0y + wenar depths apitrcee, tnstde ond domestoom of
+Mikes Raney
+rtf
+Hydrostatic pressure in unobstructed chen.
+patsttehe pertwcee at rage ge
+aie ok abides Big
+
+   
+    
+ 
+   
+
+Ap for round nose piers
+
+tus fuucles County flood Conteot Obstetee
+
+ 
+
+ 
+
+BRIDGE PIER LOSSES BY THE
+
+MCMENTUM METHOD
+
+ 
+
+ 
+
+SHeet
+
+é
+
+SISATYNV
+
+===== q-110 =====
+12.4.6 WALL ENTRANCE ANALYSIS (Sudden Contraction)
+
+Lower Stage Profile (U/S Control)
+Find depth at the D/S end by iteration in the equation.
+
+M2 + P2 = M1 [(Al-A1WALL) / Al] + Pl - Pl walls
+
+where Al wall is the area of the obstructed part of Al. And P1 wall is the
+pressure on the obstructed part of Al
+
+Upper Stage Profile (D/S Control)
+
+If the control depth is less than the conduit height find the depth at the U/S
+end from
+
+M2 + P2 = M1 [(Al-A1WALL) / Al] +P1 - Pl wall
+otherwise find D1 by iteration from the following equation:
+D2 +HV2 +Ke ABS [HV2 - HV1] = Dl +HV1
+
+where Kc ABS [HV2 - HV1] is the head loss at WE.
+
+Ke = 0.5 unless given otherwise
+
+ABS = the absolute value
+
+12.4.7 WALL EXIT (Sudden Expansion)
+Energy loss in a wall exit = 1.0 ABS [HV2 - HV1]
+In WX find D1 or D2 by iteration in the following
+
+D2 +HV2+1.0 ABS [HV2 - HV1] = D1 +Hv1l
+
+104
+
